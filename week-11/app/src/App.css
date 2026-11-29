@@ -58,3 +58,18 @@ button {
   background: #fdecea;
   color: #b3261e;
 }
+
+.explanation {
+  border-top: 1px dashed #ccc;
+  padding-top: 12px;
+}
+
+.explanation p {
+  margin: 0;
+}
+
+.explanation-label {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 4px !important;
+}
