@@ -104,12 +104,15 @@ function countSentences(text: string): number {
   return text.split(/[.!?]+(?=\s|$)/).filter((part) => part.trim().length > 0).length
 }
 
-const NEGATIVE = /\b(?:not|unavailable|cannot|blocked|too long|in the past|overlaps?)\b|n't/i
-const POSITIVE = /\b(?:available|free|open)\b|can be booked/i
-// Claims that the room IS available ("is available", "looks free"); "is not available" does not match.
-const CLAIMS_AVAILABLE = /\b(?:is|are|it's|looks|seems|appears)\s+(?:available|free|open)\b|can be booked/i
-const UNAVAILABLE_CUES =
-  /\b(?:not available|unavailable|not free|isn't|is not|cannot|can't|can not|blocked|too long|in the past|overlaps?|already booked|invalid)\b|n't/i
+// An available decision: the text must say the room IS available or free, and must not
+// contain any wording of refusal or of the room being taken.
+const SAYS_AVAILABLE = /\b(?:is|it's)\s+(?:available|free)\b/i
+const NEGATIVE = /\b(?:not|unavailable|cannot|blocked|too long|in the past|overlaps?|booked|taken)\b|n't/i
+// An unavailable decision: the text must say the room is NOT available, and must not
+// claim or invite a booking ("now available", "go ahead and book", "no overlap").
+const SAYS_UNAVAILABLE = /\b(?:is not available|isn't available|unavailable|cannot be booked)\b/i
+const CLAIMS_AVAILABLE =
+  /\b(?:is|are|it's|looks|seems|appears)\s+(?:now\s+|still\s+)?(?:available|free|open)\b|can be booked|\bcan book\b|\bbook it\b|\bgo ahead\b|\bno overlap\b|\bnot taken\b|\bisn't taken\b/i
 
 export type OutputCheck = { ok: true; explanation: string } | { ok: false; problem: string }
 
@@ -136,10 +139,10 @@ export function validateOutput(value: unknown, input: ExplainInput): OutputCheck
 
   // It must agree with the deterministic status.
   if (input.isAvailable) {
-    if (!POSITIVE.test(text) || NEGATIVE.test(text)) {
+    if (!SAYS_AVAILABLE.test(text) || NEGATIVE.test(text)) {
       return { ok: false, problem: 'explanation does not agree with Available' }
     }
-  } else if (CLAIMS_AVAILABLE.test(text) || !UNAVAILABLE_CUES.test(text)) {
+  } else if (CLAIMS_AVAILABLE.test(text) || !SAYS_UNAVAILABLE.test(text)) {
     return { ok: false, problem: 'explanation does not agree with Unavailable' }
   }
 

@@ -294,3 +294,19 @@ describe('E1-E9: explain availability, normal and failure cases', () => {
     expect('isAvailable' in r).toBe(false)
   })
 })
+
+test('V1 F2: an explanation that contradicts the decision is replaced by the fallback', async () => {
+  const overlap: ExplainInput = input({ start: '10:30', end: '11:30', isAvailable: false, reasonCode: 'overlap' })
+  for (const text of [
+    'Room 101 is now available, nothing is blocked.',
+    "Go ahead and book Room 101, it isn't taken.",
+    'Room 101 has no overlap, so you can book it.',
+  ]) {
+    const r = await explainAvailability(overlap, returning({ explanation: text }), 1000)
+    expect(r.source).toBe('fallback')
+  }
+  const free = input()
+  const r = await explainAvailability(free, returning({ explanation: 'Room 101 was free, but someone has booked it.' }), 1000)
+  expect(r.source).toBe('fallback')
+})
+
