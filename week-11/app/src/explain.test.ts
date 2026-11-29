@@ -310,3 +310,16 @@ test('V1 F2: an explanation that contradicts the decision is replaced by the fal
   expect(r.source).toBe('fallback')
 })
 
+test('V2 F2: another room or a time in another format is replaced by the fallback', async () => {
+  const free = input() // Room 101, 11:00-12:00, available
+  for (const text of [
+    'Room 205 is free from 11:00 to 12:00.',
+    'The room is free until 13h00.',
+    'The room is free until 13.30 tomorrow.',
+    'The room is free from noon to midnight.',
+  ]) {
+    const r = await explainAvailability(free, returning({ explanation: text }), 1000)
+    expect(r.source).toBe('fallback')
+  }
+})
+

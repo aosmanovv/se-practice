@@ -133,8 +133,20 @@ export function validateOutput(value: unknown, input: ExplainInput): OutputCheck
   for (const match of text.match(/\b\d{1,2}:\d{2}\b/g) ?? []) {
     if (!allowed.has(normalizeTime(match))) return { ok: false, problem: `explanation names another time (${match})` }
   }
-  if (/\b\d{1,2}\s?(?:am|pm|a\.m\.|p\.m\.)/i.test(text) || /\b\d{1,2}\s?(?:o'clock|h)\b/i.test(text)) {
+  // Times in other formats ("3pm", "13h00", "13.30") and day words are never in the request.
+  if (
+    /\b\d{1,2}\s?(?:am|pm|a\.m\.|p\.m\.)/i.test(text) ||
+    /\b\d{1,2}\s?(?:o'clock|h)\b/i.test(text) ||
+    /\b\d{1,2}[.h]\d{2}\b/i.test(text) ||
+    /\b(?:noon|midnight|tonight|tomorrow|yesterday)\b/i.test(text)
+  ) {
     return { ok: false, problem: 'explanation names a time in another format' }
+  }
+  // It must not name a room other than the one in the request.
+  for (const match of text.match(/\b(?:room|lab|hall)\s+[a-z]?-?\d+[a-z]?\b/gi) ?? []) {
+    if (match.toLowerCase() !== input.roomLabel.toLowerCase()) {
+      return { ok: false, problem: `explanation names another room (${match})` }
+    }
   }
 
   // It must agree with the deterministic status.
