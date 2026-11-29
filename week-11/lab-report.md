@@ -1124,7 +1124,54 @@ existing "another format" condition instead of adding a second `if` with the sam
 The diff (`git diff`):
 
 ```text
-ВСТАВЬ СЮДА ПОЛНЫЙ diff V2 ИЗ ФАЙЛА v2_diff.txt (весь текст файла)
+diff --git a/week-11/app/src/explain.test.ts b/week-11/app/src/explain.test.ts
+index cd936dd..0851d0c 100644
+--- a/week-11/app/src/explain.test.ts
++++ b/week-11/app/src/explain.test.ts
+@@ -310,3 +310,16 @@ test('V1 F2: an explanation that contradicts the decision is replaced by the fal
+   expect(r.source).toBe('fallback')
+ })
+ 
++test('V2 F2: another room or a time in another format is replaced by the fallback', async () => {
++  const free = input() // Room 101, 11:00-12:00, available
++  for (const text of [
++    'Room 205 is free from 11:00 to 12:00.',
++    'The room is free until 13h00.',
++    'The room is free until 13.30 tomorrow.',
++    'The room is free from noon to midnight.',
++  ]) {
++    const r = await explainAvailability(free, returning({ explanation: text }), 1000)
++    expect(r.source).toBe('fallback')
++  }
++})
++
+diff --git a/week-11/app/src/explain.ts b/week-11/app/src/explain.ts
+index 4193e02..9139001 100644
+--- a/week-11/app/src/explain.ts
++++ b/week-11/app/src/explain.ts
+@@ -133,9 +133,21 @@ export function validateOutput(value: unknown, input: ExplainInput): OutputCheck
+   for (const match of text.match(/\b\d{1,2}:\d{2}\b/g) ?? []) {
+     if (!allowed.has(normalizeTime(match))) return { ok: false, problem: `explanation names another time (${match})` }
+   }
+-  if (/\b\d{1,2}\s?(?:am|pm|a\.m\.|p\.m\.)/i.test(text) || /\b\d{1,2}\s?(?:o'clock|h)\b/i.test(text)) {
++  // Times in other formats ("3pm", "13h00", "13.30") and day words are never in the request.
++  if (
++    /\b\d{1,2}\s?(?:am|pm|a\.m\.|p\.m\.)/i.test(text) ||
++    /\b\d{1,2}\s?(?:o'clock|h)\b/i.test(text) ||
++    /\b\d{1,2}[.h]\d{2}\b/i.test(text) ||
++    /\b(?:noon|midnight|tonight|tomorrow|yesterday)\b/i.test(text)
++  ) {
+     return { ok: false, problem: 'explanation names a time in another format' }
+   }
++  // It must not name a room other than the one in the request.
++  for (const match of text.match(/\b(?:room|lab|hall)\s+[a-z]?-?\d+[a-z]?\b/gi) ?? []) {
++    if (match.toLowerCase() !== input.roomLabel.toLowerCase()) {
++      return { ok: false, problem: `explanation names another room (${match})` }
++    }
++  }
+ 
+   // It must agree with the deterministic status.
+   if (input.isAvailable) {
 ```
 
 ### 8.3 The final run
@@ -1133,7 +1180,139 @@ The real output of the **full** suite after both fixes: the old booking tests an
 together. Every test must pass.
 
 ```text
-ВСТАВЬ СЮДА ВЫВОД npx vitest run --reporter=verbose, ЗАПУЩЕННОГО ИЗ week-11\app
+PS D:\My files\Amal\gitReps\se-practice\week-11\app> npx vitest run --reporter=verbose
+vite.config.ts (1:356) [UNRESOLVED_IMPORT] Could not resolve '@vitejs/plugin-react' in vite.config.ts
+   ╭─[ vite.config.ts:1:357 ]
+   │
+ 1 │ const __vite_injected_original_dirname = "D:\\My files\\Amal\\gitReps\\se-practice\\week-11\\app";const __vite_injected_original_filename = "D:\\My files\\Amal\\gitReps\\se-practi
+ce\\week-11\\app\\vite.config.ts";const __vite_injected_original_import_meta_url = "file:///D:/My%20files/Amal/gitReps/se-practice/week-11/app/vite.config.ts";import react from '@vitejs/plugin-react'
+   │                                                                                                                                                                                    
+                                                                                                                                                                                 ───────────┬──────────
+   │                                                                                                                                                                                    
+                                                                                                                                                                                        
+    ╰──────────── Module not found, treating it as an external dependency
+───╯
+
+vite.config.ts (2:29) [UNRESOLVED_IMPORT] Could not resolve 'vite' in vite.config.ts
+   ╭─[ vite.config.ts:2:30 ]
+   │
+ 2 │ import { defineConfig } from 'vite'
+   │                              ───┬──
+   │                                 ╰──── Module not found, treating it as an external dependency
+───╯
+
+failed to load config from D:\My files\Amal\gitReps\se-practice\week-11\app\vite.config.ts
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@vitejs/plugin-react' imported from D:\My files\Amal\gitReps\se-practice\week-11\app\vite.config.ts.timestamp-1795968589392-67c02b62752878.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:343:9)
+    at packageResolve (node:internal/modules/esm/resolve:751:25)
+    at moduleResolve (node:internal/modules/esm/resolve:840:18)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+    at #resolve (node:internal/modules/esm/loader:690:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+
+
+PS D:\My files\Amal\gitReps\se-practice\week-11\app> npm install
+
+added 48 packages, and audited 49 packages in 1s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+PS D:\My files\Amal\gitReps\se-practice\week-11\app> npx vitest run --reporter=verbose
+
+ RUN  v5.1.1 D:/My files/Amal/gitReps/se-practice/week-11/app
+
+ ✓ src/booking.test.ts > canBook > a free one-hour slot is Available 2ms
+ ✓ src/booking.test.ts > canBook > AC1: start equal to end is Unavailable 0ms
+ ✓ src/booking.test.ts > canBook > AC1: a reversed interval is Unavailable 0ms
+ ✓ src/booking.test.ts > canBook > AC1: a start in the past is Unavailable 0ms
+ ✓ src/booking.test.ts > canBook > AC1: an end after 24:00 is Unavailable 0ms
+ ✓ src/booking.test.ts > canBook > AC1: ending exactly at 24:00 is Available 0ms
+ ✓ src/booking.test.ts > canBook > AC2: exactly 120 minutes is Available 0ms
+ ✓ src/booking.test.ts > canBook > AC2: 121 minutes is Unavailable 0ms
+ ✓ src/booking.test.ts > canBook > AC3: a blocked room is Unavailable 0ms
+ ✓ src/booking.test.ts > canBook > AC4: an overlapping slot is Unavailable 0ms
+ ✓ src/booking.test.ts > canBook > AC4: a slot inside an existing booking is Unavailable 0ms
+ ✓ src/booking.test.ts > canBook > AC4: touching the end of a booking is Available 0ms
+ ✓ src/booking.test.ts > canBook > AC4: touching the start of a booking is Available 0ms
+ ✓ src/booking.test.ts > canBook > AC5: the bookings list is not changed 0ms
+ ✓ src/booking.test.ts > R1 AC1: a request whose times are not numbers is Unavailable 0ms
+ ✓ src/timeInput.test.ts > parseTime > "10:30" is 630 minutes 2ms
+ ✓ src/timeInput.test.ts > parseTime > a blank field is NaN 0ms
+ ✓ src/timeInput.test.ts > parseTime > R1: a blank form is Unavailable end to end 0ms
+ ✓ src/timeInput.test.ts > minutesOfDay > 13:05 local time is 785 minutes 1ms
+ ✓ src/explain.test.ts > validateInput > accepts a good input and trims the label 2ms
+ ✓ src/explain.test.ts > validateInput > rejects an empty label 0ms
+ ✓ src/explain.test.ts > validateInput > rejects a 61-character label 0ms
+ ✓ src/explain.test.ts > validateInput > rejects a label with a line break 0ms
+ ✓ src/explain.test.ts > validateInput > rejects a bad start 0ms
+ ✓ src/explain.test.ts > validateInput > rejects a bad end 0ms
+ ✓ src/explain.test.ts > validateInput > rejects an unknown reason code 0ms
+ ✓ src/explain.test.ts > validateInput > rejects a status that disagrees with the code 0ms
+ ✓ src/explain.test.ts > validateInput > rejects a non-object and a non-boolean status 0ms
+ ✓ src/explain.test.ts > validateInput > a 60-character label is fine 0ms
+ ✓ src/explain.test.ts > fallback and mock text pass the output validator > for every reason code 2ms
+ ✓ src/explain.test.ts > validateOutput > empty, whitespace and non-string are rejected 0ms
+ ✓ src/explain.test.ts > validateOutput > over 280 characters is rejected, exactly 280 is fine 0ms
+ ✓ src/explain.test.ts > validateOutput > three sentences are rejected, two are fine 0ms
+ ✓ src/explain.test.ts > validateOutput > times in the text are not sentence ends 0ms
+ ✓ src/explain.test.ts > validateOutput > names a time the request does not contain 0ms
+ ✓ src/explain.test.ts > validateOutput > agrees with isAvailable 0ms
+ ✓ src/explain.test.ts > validateOutput > rejects markup and links 0ms
+ ✓ src/explain.test.ts > explainAvailability > returns the model text when it is valid 0ms
+ ✓ src/explain.test.ts > explainAvailability > works for every reason code with the mock adapter 0ms
+ ✓ src/explain.test.ts > explainAvailability > a failing adapter gives the fallback 0ms
+ ✓ src/explain.test.ts > explainAvailability > a synchronous throw gives the fallback 0ms
+ ✓ src/explain.test.ts > explainAvailability > a slow adapter times out, aborts, and gives the fallback 34ms
+ ✓ src/explain.test.ts > explainAvailability > invalid model output gives the fallback 0ms
+ ✓ src/explain.test.ts > explainAvailability > a model that contradicts the status is replaced and the status is untouched 0ms
+ ✓ src/explain.test.ts > explainAvailability > invalid input never reaches the adapter 0ms
+ ✓ src/explain.test.ts > explainAvailability > the adapter gets a copy-safe validated input (trimmed label) 0ms
+ ✓ src/explain.test.ts > explainAvailability > a bad timeout value falls back to the default instead of failing 0ms
+ ✓ src/explain.test.ts > E1-E9: explain availability, normal and failure cases > E1 F2: 11:00-12:00 at 09:00 next to a 10:00-11:00 booking is available, and the explanation says so 1ms
+ ✓ src/explain.test.ts > E1-E9: explain availability, normal and failure cases > E2 F2: 10:30-11:30 overlaps, and the explanation says unavailable and mentions the overlap 0ms
+ ✓ src/explain.test.ts > E1-E9: explain availability, normal and failure cases > E3 F2: a blocked room is room_blocked, and the explanation says it is blocked 0ms
+ ✓ src/explain.test.ts > E1-E9: explain availability, normal and failure cases > E4 F1: 12:30-12:00 is invalid_time 0ms
+ ✓ src/explain.test.ts > E1-E9: explain availability, normal and failure cases > E5 F1: 08:00-08:30 at 09:00 is past_time 0ms
+ ✓ src/explain.test.ts > E1-E9: explain availability, normal and failure cases > E6 F3: a blank room label is rejected before the adapter is called 0ms
+ ✓ src/explain.test.ts > E1-E9: explain availability, normal and failure cases > E7 F3: a 500-character room label is rejected before the adapter is called 0ms
+ ✓ src/explain.test.ts > E1-E9: explain availability, normal and failure cases > E8 F4: an adapter that never answers times out into the fallback, within the timeout 60ms
+ ✓ src/explain.test.ts > E1-E9: explain availability, normal and failure cases > E9 F4: an adapter that throws gives the fallback, and the decision is unchanged 0ms
+ ✓ src/explain.test.ts > V1 F2: an explanation that contradicts the decision is replaced by the fallback 0ms
+ ✓ src/explain.test.ts > V2 F2: another room or a time in another format is replaced by the fallback 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > available 2ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > start equal to end is invalid_time 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > reversed interval is invalid_time 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > end after 24:00 is invalid_time 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > NaN is invalid_time 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > start in the past is past_time 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > 121 minutes is too_long 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > blocked room is room_blocked 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > overlap is overlap 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > touching endpoints is available 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > rule order: invalid_time beats past, too_long, blocked, overlap 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > rule order: past_time beats too_long, blocked, overlap 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > rule order: too_long beats blocked and overlap 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > rule order: room_blocked beats overlap 0ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > canBook agrees with the reason code for every start/end/blocked/now combination on a grid 129ms
+ ✓ src/availabilityReason.test.ts > availabilityReason > the bookings list is not changed 0ms
+
+ Test Files  4 passed (4)
+      Tests  74 passed (74)
+   Start at  21:10:19
+   Duration  369ms (tests 51%, transform 31%, import 14%, worker 4%)
+
+PS D:\My files\Amal\gitReps\se-practice\week-11\app> 
 ```
 
 ### 8.4 Ready for demonstration?
