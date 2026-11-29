@@ -40,6 +40,14 @@ export type ExplainResult = {
   fallbackReason?: string
 }
 
+// The instruction a real model adapter would send as its system prompt (prompt C, chosen in
+// lab-report.md section 5.4). The mock adapter does not read it.
+export const SYSTEM_INSTRUCTION = `Explain a room availability decision to a student in one or two short, friendly sentences. The decision in isAvailable is final and comes from the booking rules; reasonCode says why. Use only the facts in the input and do not invent anything. Reply only with {"explanation": "..."}.
+
+Example
+Input: {"roomLabel": "Room 205", "start": "09:00", "end": "11:30", "isAvailable": false, "reasonCode": "too_long"}
+Output: {"explanation": "Room 205 is not available from 09:00 to 11:30, because a booking can be at most 120 minutes long."}`
+
 export const MAX_EXPLANATION_LENGTH = 280
 export const MAX_SENTENCES = 2
 export const MAX_LABEL_LENGTH = 60

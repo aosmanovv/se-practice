@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest'
+import { availabilityReason, canBook, type BookingRequest } from './booking'
 import {
   REASON_CODES,
   explainAvailability,
@@ -181,5 +182,115 @@ describe('explainAvailability', () => {
 
   test('a bad timeout value falls back to the default instead of failing', async () => {
     expect((await explainAvailability(input(), mockAdapter, NaN)).source).toBe('model')
+  })
+})
+
+// E1-E9: the deck's nine cases (README Part 5). One fixed booking, 10:00-11:00, and now = 09:00.
+const E_BOOKINGS = [{ start: 600, end: 660 }]
+const NOW_0900 = 540
+
+function decide(start: string, end: string, blocked = false) {
+  const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3))
+  const request: BookingRequest = {
+    start: toMin(start),
+    end: toMin(end),
+    now: NOW_0900,
+    blocked,
+    bookings: E_BOOKINGS,
+  }
+  const reasonCode = availabilityReason(request)
+  const isAvailable = canBook(request) === 'Available'
+  return { roomLabel: 'Room 101', start, end, isAvailable, reasonCode }
+}
+
+describe('E1-E9: explain availability, normal and failure cases', () => {
+  test('E1 F2: 11:00-12:00 at 09:00 next to a 10:00-11:00 booking is available, and the explanation says so', async () => {
+    const i = decide('11:00', '12:00')
+    expect(i.reasonCode).toBe('available')
+    expect(i.isAvailable).toBe(true)
+    const r = await explainAvailability(i, mockAdapter, 1000)
+    expect(r.source).toBe('model')
+    expect(r.explanation).toMatch(/free|available/i)
+    expect(r.explanation).not.toMatch(/not available|unavailable/i)
+  })
+
+  test('E2 F2: 10:30-11:30 overlaps, and the explanation says unavailable and mentions the overlap', async () => {
+    const i = decide('10:30', '11:30')
+    expect(i.reasonCode).toBe('overlap')
+    expect(i.isAvailable).toBe(false)
+    const r = await explainAvailability(i, mockAdapter, 1000)
+    expect(r.explanation).toMatch(/not available/i)
+    expect(r.explanation).toMatch(/overlap/i)
+  })
+
+  test('E3 F2: a blocked room is room_blocked, and the explanation says it is blocked', async () => {
+    const i = decide('13:00', '14:00', true)
+    expect(i.reasonCode).toBe('room_blocked')
+    expect(i.isAvailable).toBe(false)
+    const r = await explainAvailability(i, mockAdapter, 1000)
+    expect(r.explanation).toMatch(/blocked/i)
+  })
+
+  test('E4 F1: 12:30-12:00 is invalid_time', async () => {
+    const i = decide('12:30', '12:00')
+    expect(i.reasonCode).toBe('invalid_time')
+    expect(i.isAvailable).toBe(false)
+    const r = await explainAvailability(i, mockAdapter, 1000)
+    expect(r.explanation).toMatch(/not available/i)
+  })
+
+  test('E5 F1: 08:00-08:30 at 09:00 is past_time', async () => {
+    const i = decide('08:00', '08:30')
+    expect(i.reasonCode).toBe('past_time')
+    expect(i.isAvailable).toBe(false)
+    const r = await explainAvailability(i, mockAdapter, 1000)
+    expect(r.explanation).toMatch(/not available/i)
+  })
+
+  test('E6 F3: a blank room label is rejected before the adapter is called', async () => {
+    let called = false
+    const watching: ExplainAdapter = async (i, signal) => {
+      called = true
+      return mockAdapter(i, signal)
+    }
+    const r = await explainAvailability({ ...decide('11:00', '12:00'), roomLabel: '   ' }, watching, 1000)
+    expect(called).toBe(false)
+    expect(r.source).toBe('fallback')
+    expect(r.fallbackReason).toMatch(/invalid input/)
+  })
+
+  test('E7 F3: a 500-character room label is rejected before the adapter is called', async () => {
+    let called = false
+    const watching: ExplainAdapter = async (i, signal) => {
+      called = true
+      return mockAdapter(i, signal)
+    }
+    const r = await explainAvailability({ ...decide('11:00', '12:00'), roomLabel: 'R'.repeat(500) }, watching, 1000)
+    expect(called).toBe(false)
+    expect(r.source).toBe('fallback')
+    expect(r.fallbackReason).toMatch(/invalid input/)
+  })
+
+  test('E8 F4: an adapter that never answers times out into the fallback, within the timeout', async () => {
+    const never: ExplainAdapter = () => new Promise(() => {})
+    const i = decide('10:30', '11:30')
+    const began = Date.now()
+    const r = await explainAvailability(i, never, 50)
+    expect(Date.now() - began).toBeLessThan(1000)
+    expect(r.source).toBe('fallback')
+    expect(r.fallbackReason).toMatch(/timed out/)
+    expect(r.explanation).toBe(fallbackExplanation(i))
+  })
+
+  test('E9 F4: an adapter that throws gives the fallback, and the decision is unchanged', async () => {
+    const throwing: ExplainAdapter = async () => {
+      throw new Error('503 Service Unavailable')
+    }
+    const i = decide('13:00', '14:00', true)
+    const r = await explainAvailability(i, throwing, 1000)
+    expect(r.source).toBe('fallback')
+    expect(r.explanation).toBe(fallbackExplanation(i))
+    expect(i.isAvailable).toBe(false)
+    expect('isAvailable' in r).toBe(false)
   })
 })
