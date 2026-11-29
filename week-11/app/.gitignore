@@ -1,0 +1,17 @@
+﻿# Dependencies and build output: installed or generated, never committed
+node_modules
+dist
+dist-ssr
+*.local
+
+# Secrets: never commit a .env file (AGENTS.md: no secrets); an example file is fine
+.env
+.env.*
+!.env.example
+
+# Logs and editor files
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
