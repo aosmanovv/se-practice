@@ -61,7 +61,10 @@ def main(argv=None):
     expenses = storage.load_expenses()
 
     if args.command == "add":
-        expense = ledger.make_expense(expenses, args.amount, args.category, args.note, args.date)
+        try:
+            expense = ledger.make_expense(expenses, args.amount, args.category, args.note, args.date)
+        except ValueError as error:
+            parser.error(str(error))
         expenses.append(expense)
         storage.save_expenses(expenses)
         print(f"Added #{expense['id']}: {expense['amount']:.2f} {expense['category']}")

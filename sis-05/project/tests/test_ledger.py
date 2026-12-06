@@ -33,6 +33,15 @@ class LedgerTest(unittest.TestCase):
     def test_remove(self):
         self.assertEqual([e["id"] for e in ledger.remove(sample(), 2)], [1, 3])
 
+    def test_R2_non_finite_or_non_positive_amount_is_rejected(self):
+        for bad in ["nan", "inf", "-inf", "1e400", "-5", "0"]:
+            with self.subTest(amount=bad):
+                with self.assertRaises(ValueError):
+                    ledger.make_expense(sample(), bad, "food")
+
+    def test_R2_valid_amount_is_still_accepted(self):
+        self.assertEqual(ledger.make_expense(sample(), "0.5", "food")["amount"], 0.5)
+
 
 if __name__ == "__main__":
     unittest.main()

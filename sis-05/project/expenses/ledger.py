@@ -1,4 +1,13 @@
+import math
 from datetime import date
+
+
+def parse_amount(text):
+    """Return the amount as a float; reject anything that is not a finite number above zero."""
+    amount = float(text)
+    if not math.isfinite(amount) or amount <= 0:
+        raise ValueError(f"amount must be a finite number above 0, got {text!r}")
+    return amount
 
 
 def make_expense(expenses, amount, category, note="", when=None):
@@ -6,7 +15,7 @@ def make_expense(expenses, amount, category, note="", when=None):
     return {
         "id": next_id(expenses),
         "date": when or date.today().isoformat(),
-        "amount": float(amount),
+        "amount": parse_amount(amount),
         "category": category.strip().lower(),
         "note": note,
     }
