@@ -1,0 +1,21 @@
+$ python -m unittest discover -s tests -v
+test_R1_remove_existing_id_still_works (test_cli.CliTest.test_R1_remove_existing_id_still_works) ... ok
+test_R1_remove_missing_id_fails_and_keeps_the_file (test_cli.CliTest.test_R1_remove_missing_id_fails_and_keeps_the_file) ... ok
+test_R2_add_nan_amount_fails_and_saves_nothing (test_cli.CliTest.test_R2_add_nan_amount_fails_and_saves_nothing) ... ok
+test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) ... ok
+test_R2_valid_amount_is_still_accepted (test_ledger.LedgerTest.test_R2_valid_amount_is_still_accepted) ... ok
+test_by_category (test_ledger.LedgerTest.test_by_category) ... ok
+test_in_month (test_ledger.LedgerTest.test_in_month) ... ok
+test_make_expense_gets_next_id_and_normalises_category (test_ledger.LedgerTest.test_make_expense_gets_next_id_and_normalises_category) ... ok
+test_remove (test_ledger.LedgerTest.test_remove) ... ok
+test_total (test_ledger.LedgerTest.test_total) ... ok
+test_total_empty (test_ledger.LedgerTest.test_total_empty) ... ok
+test_missing_file_is_empty_list (test_storage.StorageTest.test_missing_file_is_empty_list) ... ok
+test_next_id (test_storage.StorageTest.test_next_id) ... ok
+test_save_then_load (test_storage.StorageTest.test_save_then_load) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.008s
+
+OK
+exit=0

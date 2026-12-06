@@ -1,0 +1,79 @@
+$ python -m unittest discover -s tests -v -k R2
+test_R2_add_nan_amount_fails_and_saves_nothing (test_cli.CliTest.test_R2_add_nan_amount_fails_and_saves_nothing) ... FAIL
+test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) ... 
+  test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) (amount='nan') ... FAIL
+  test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) (amount='inf') ... FAIL
+  test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) (amount='-inf') ... FAIL
+  test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) (amount='1e400') ... FAIL
+  test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) (amount='-5') ... FAIL
+  test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) (amount='0') ... FAIL
+test_R2_valid_amount_is_still_accepted (test_ledger.LedgerTest.test_R2_valid_amount_is_still_accepted) ... ok
+
+======================================================================
+FAIL: test_R2_add_nan_amount_fails_and_saves_nothing (test_cli.CliTest.test_R2_add_nan_amount_fails_and_saves_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/w/sis-05/project/tests/test_cli.py", line 57, in test_R2_add_nan_amount_fails_and_saves_nothing
+    self.assertNotEqual(code, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) (amount='nan')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/w/sis-05/project/tests/test_ledger.py", line 39, in test_R2_non_finite_or_non_positive_amount_is_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) (amount='inf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/w/sis-05/project/tests/test_ledger.py", line 39, in test_R2_non_finite_or_non_positive_amount_is_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) (amount='-inf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/w/sis-05/project/tests/test_ledger.py", line 39, in test_R2_non_finite_or_non_positive_amount_is_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) (amount='1e400')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/w/sis-05/project/tests/test_ledger.py", line 39, in test_R2_non_finite_or_non_positive_amount_is_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) (amount='-5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/w/sis-05/project/tests/test_ledger.py", line 39, in test_R2_non_finite_or_non_positive_amount_is_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R2_non_finite_or_non_positive_amount_is_rejected (test_ledger.LedgerTest.test_R2_non_finite_or_non_positive_amount_is_rejected) (amount='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/w/sis-05/project/tests/test_ledger.py", line 39, in test_R2_non_finite_or_non_positive_amount_is_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+FAILED (failures=7)
+exit=1

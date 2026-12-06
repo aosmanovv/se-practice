@@ -1,0 +1,5 @@
+This is Pocket Ledger, a small Python command-line expense tracker that keeps expenses in a local JSON file (standard library only).
+Please review it and list possible risks in these categories: correctness, maintainability, security, dependency and agent operations.
+Do not modify, create or delete any files: only read them.
+Do not invent test results: if you did not run something, say "not run".
+For each risk, give the file and the line, and say how I could check it myself.

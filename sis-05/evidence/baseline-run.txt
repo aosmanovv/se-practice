@@ -1,0 +1,22 @@
+++ python3 -m expenses add 1500 food --note lunch --date 2026-12-01
+Added #1: 1500.00 food
+++ python3 -m expenses list
+ ID  DATE            AMOUNT  CATEGORY      NOTE
+  1  2026-12-01     1500.00  food          lunch
+Total: 1500.00
+++ python3 -m expenses list --month 2026-12 --format csv
+id,date,amount,category,note
+1,2026-12-01,1500.00,food,lunch
+++ python3 -m expenses summary
+food             1500.00
+TOTAL            1500.00
+++ python3 -m expenses summary --format json
+{
+  "food": 1500.0
+}
+++ python3 -m expenses remove 3
+Removed #3
+++ python3 -m expenses list
+ ID  DATE            AMOUNT  CATEGORY      NOTE
+  1  2026-12-01     1500.00  food          lunch
+Total: 1500.00
