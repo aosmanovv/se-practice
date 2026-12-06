@@ -1,5 +1,6 @@
 import argparse
 import json
+import sys
 
 from expenses import ledger, storage
 
@@ -77,6 +78,9 @@ def main(argv=None):
             expenses = ledger.in_month(expenses, args.month)
         print_summary(expenses, args.format)
     elif args.command == "remove":
+        if not any(e["id"] == args.id for e in expenses):
+            print(f"No expense #{args.id}: nothing removed", file=sys.stderr)
+            sys.exit(1)
         storage.save_expenses(ledger.remove(expenses, args.id))
         print(f"Removed #{args.id}")
     else:
