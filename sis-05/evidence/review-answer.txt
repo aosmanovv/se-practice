@@ -1,0 +1,67 @@
+I found about 25 risks. The most serious are that a crash during a save can wipe the ledger, the `csv` output is not escaped, and the tool can never return a failure exit code. I didn't change, create or delete any files.
+
+**What I ran:**
+- **Unit tests: not run.** They create temporary folders, and you asked for read-only.
+- **The CLI (`python -m expenses ...`): not run.** `add` and `remove` write to `expenses.json`.
+- **In-memory checks: run.** I called the pure functions in `ledger.py` and `storage.next_id` directly with `python3 -B`, which writes nothing to disk. Python was 3.13.18. Results marked "(checked)" come from that run. Everything else comes from reading the code.
+
+All paths are under `/home/claude/review/project/`.
+
+## Correctness
+
+1. **`expenses/ledger.py:9`: amounts aren't checked.** `float(amount)` accepts `nan`, `inf`, `1e400` (becomes infinity) and negative values (checked). NaN and infinity are saved as `NaN`/`Infinity`, which isn't valid JSON, so tools like `jq` reject the file. `12,50` fails with a raw `ValueError` traceback (checked).
+   - *Check:* `LEDGER_FILE=/tmp/t.json python -m expenses add nan food`, then `jq . /tmp/t.json`.
+2. **`expenses/ledger.py:16`, `:22` and `expenses/cli.py:34`: money is stored as floating-point numbers.** Rounding errors pile up. `by_category` of 0.1 + 0.2 gives `0.30000000000000004` (checked), and `summary --format json` prints that raw value. The table and csv outputs hide it by rounding to 2 decimals.
+   - *Check:* add 0.1 and 0.2 in one category, then run `summary --format json`.
+3. **`expenses/ledger.py:8`: dates aren't checked.** `--date banana` is stored as-is (checked). Dates like `12/01/2026` or `2026-12-1` are never matched by `--month`.
+   - *Check:* `add 1 x --date banana`, then `list --month 2026-12`.
+4. **`expenses/ledger.py:28`: the month filter is a plain text-prefix match.** `--month 2026-1` matches October, November and December (checked). `--month 2` matches everything from the 2000s.
+   - *Check:* `list --month 2026-1` against a ledger with an October entry.
+5. **`expenses/storage.py:28`: IDs get reused.** The next ID is the highest ID plus one, so deleting the newest entry hands its ID to the next one added (checked). Old notes or scripts that refer to `#N` then point at a different expense.
+   - *Check:* add, remove that ID, add again, and compare the IDs.
+6. **`expenses/cli.py:76-78`: removing a missing ID still reports success.** It rewrites the file and prints `Removed #99` (the filtering behaviour is checked; the message comes from reading the code).
+   - *Check:* `remove 99999`.
+7. **`expenses/cli.py:20`, `:36`, `:51`, `:55` and `expenses/__main__.py:4`: the exit code is always 0 on handled errors.** An unknown `--format` prints a message and still exits 0. `main()` never returns a status code, and `__main__` doesn't pass one to `sys.exit`.
+   - *Check:* `python -m expenses list --format xml; echo $?`.
+8. **`expenses/cli.py:61` and `expenses/storage.py:16`: the file is loaded before the command is checked, and its contents aren't validated.** A corrupt file crashes even plain `python -m expenses`, which should just print help. A file holding a dict, or entries missing keys, raises `KeyError`/`TypeError`.
+   - *Check:* write `{` into a test ledger, then run with no arguments.
+9. **`expenses/ledger.py:10`: an all-spaces category becomes `""`** (checked). Categories longer than 12 characters also break the table columns (`expenses/cli.py:11`, `:27`).
+   - *Check:* `add 1 "   "`, then run `summary`.
+10. **`expenses/storage.py:8`: the default file is relative to the current folder.** Running the tool from a different folder silently starts an empty ledger.
+    - *Check:* run `list` from two different folders.
+
+## Maintainability
+
+11. **`expenses/ledger.py:5`: `ledger` imports from `storage` inside a function.** ID allocation is ledger logic but lives in `storage.next_id`, and the function-level import hides a near-circular dependency.
+    - *Check:* `grep -n import expenses/*.py`.
+12. **`expenses/cli.py:7-36`: the format handling is written out twice.** There's no `choices=` on `--format`, so a new format has to be added in four places.
+13. **`tests/`: no tests for `cli.py`.** There are also none for invalid amounts or dates, the `LEDGER_FILE` setting, missing IDs on `remove`, or a corrupt file. Coverage: not run.
+    - *Check:* `grep -rn cli tests/` returns nothing.
+14. **`expenses/cli.py:40`: help shows the wrong command name.** `prog="ledger"`, but the tool is run as `python -m expenses`.
+15. **`expenses/storage.py:22`: the file has no format version.** Changing the schema later has no migration path.
+16. **The folder is not a git repository** (`git rev-parse` failed). There is no history to review or undo changes.
+
+## Security and data integrity
+
+17. **`expenses/storage.py:21-22`: saves are not atomic and not locked.** Opening with `"w"` empties the file before writing, so Ctrl-C, a crash or a full disk mid-save can leave it empty or half-written. Two commands running at the same time can lose an update. There's no backup.
+    - *Check:* read the code. Reproducing it needs an interrupted write.
+18. **`expenses/cli.py:16`, `:32`: the csv output isn't escaped.** Commas, quotes or newlines in a note or category break the columns. A note like `=HYPERLINK(...)` runs as a formula when the csv is opened in a spreadsheet (CSV injection). The `csv` module would fix both.
+    - *Check:* `add 1 food --note 'a,b'`, then `list --format csv`.
+19. **`expenses/storage.py:21`: the file gets default permissions.** Usually that's 0644, so other local users can read your financial data.
+    - *Check:* `ls -l expenses.json` after an `add`.
+20. **`expenses/storage.py:8`, `:21`: writes go wherever `LEDGER_FILE` or `./expenses.json` points, and symlinks are followed.** If `expenses.json` in the current folder is a symlink, the save overwrites whatever it targets, as long as that file parses as JSON.
+    - *Check:* read the code; there's no `os.path.realpath` or symlink check.
+21. **`expenses/cli.py:11`: notes print to the terminal unfiltered.** An edited JSON file could put terminal escape codes into a note. Low risk.
+
+## Dependencies
+
+22. **No packaging metadata (`pyproject.toml`).** README line 6 says Python 3.10+, but nothing enforces it, and nothing I saw needs 3.10 specifically. I only checked on 3.13. Using only the standard library keeps supply-chain risk low.
+23. **No CI configuration**, so the tests aren't run automatically on any change.
+24. **The non-standard `NaN`/`Infinity` values from risk 1** make the data file unreadable to strict JSON tools.
+
+## Agent operations
+
+25. **Trying the CLI changes real data.** An agent (or you) running `add`/`remove` from the project root changes the real `./expenses.json`, or whatever an inherited `LEDGER_FILE` points to. That file is ignored by git (`.gitignore:2`), so the change won't show in any diff. Always set `LEDGER_FILE` to a scratch path when testing.
+26. **`remove` can't be undone** (`expenses/cli.py:76-78`). There's no confirmation, dry-run or backup, and it reports success even for a missing ID. Combined with the always-0 exit code, an automated script can't tell that anything went wrong.
+27. **There's no `CLAUDE.md`/`AGENTS.md` file** to warn agents about the real-data file or the test command. Running the README test command creates `__pycache__/` (ignored by git) and temporary folders.
+28. **The tests themselves are low-risk.** `tests/test_storage.py` uses `tempfile.TemporaryDirectory`, and `tests/test_ledger.py` only works in memory. Neither touches `expenses.json`. To run them safely: `python -B -m unittest discover -s tests -v` (not run).

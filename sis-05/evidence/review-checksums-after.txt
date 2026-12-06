@@ -1,0 +1,10 @@
+project/.gitignore: OK
+project/README.md: OK
+project/expenses/__init__.py: OK
+project/expenses/__main__.py: OK
+project/expenses/cli.py: OK
+project/expenses/ledger.py: OK
+project/expenses/storage.py: OK
+project/tests/__init__.py: OK
+project/tests/test_ledger.py: OK
+project/tests/test_storage.py: OK

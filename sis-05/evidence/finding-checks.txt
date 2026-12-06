@@ -1,0 +1,63 @@
+>>> #6 remove 99999
+Removed #99999
+exit=0
+>>> #1 add nan food
+Added #1: nan food
+exit=0
+[
+  {
+    "id": 1,
+    "date": "2026-12-06",
+    "amount": NaN,
+    "category": "food",
+    "note": ""
+  }
+]
+>>> #1b strict JSON parse
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys; json.loads(open('/tmp/ledger_check.json').read(), parse_constant=lambda c: (_ for _ in ()).throw(ValueError('non-standard constant '+c)))
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 365, in loads
+    return cls(**kw).decode(s)
+           ~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+  File "<string>", line 1, in <lambda>
+    import json,sys; json.loads(open('/tmp/ledger_check.json').read(), parse_constant=lambda c: (_ for _ in ()).throw(ValueError('non-standard constant '+c)))
+                                                                                                ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <genexpr>
+    import json,sys; json.loads(open('/tmp/ledger_check.json').read(), parse_constant=lambda c: (_ for _ in ()).throw(ValueError('non-standard constant '+c)))
+ValueError: non-standard constant NaN
+exit=1
+>>> #4 month prefix
+Added #2: 100.00 food
+ ID  DATE            AMOUNT  CATEGORY      NOTE
+  1  2026-12-06         nan  food          
+  2  2026-10-05      100.00  food          
+Total: nan
+>>> #18 csv comma
+Added #3: 1.00 food
+id,date,amount,category,note
+1,2026-12-06,nan,food,
+2,2026-10-05,100.00,food,
+3,2026-12-06,1.00,food,a,b
+>>> #7 exit code
+Unknown format: xml
+exit=0
+>>> #17 storage.py 19-22
+     1	def save_expenses(expenses, path=None):
+     2	    path = path or data_file()
+     3	    with open(path, "w", encoding="utf-8") as f:
+     4	        json.dump(expenses, f, indent=2)
+>>> #11 ledger.py 4-6
+def make_expense(expenses, amount, category, note="", when=None):
+    from expenses.storage import next_id
+    return {
+>>> #27 AGENTS.md
+ls: cannot access 'AGENTS.md': No such file or directory
+ls: cannot access 'CLAUDE.md': No such file or directory

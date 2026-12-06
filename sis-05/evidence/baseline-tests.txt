@@ -1,0 +1,15 @@
+test_by_category (test_ledger.LedgerTest.test_by_category) ... ok
+test_in_month (test_ledger.LedgerTest.test_in_month) ... ok
+test_make_expense_gets_next_id_and_normalises_category (test_ledger.LedgerTest.test_make_expense_gets_next_id_and_normalises_category) ... ok
+test_remove (test_ledger.LedgerTest.test_remove) ... ok
+test_total (test_ledger.LedgerTest.test_total) ... ok
+test_total_empty (test_ledger.LedgerTest.test_total_empty) ... ok
+test_missing_file_is_empty_list (test_storage.StorageTest.test_missing_file_is_empty_list) ... ok
+test_next_id (test_storage.StorageTest.test_next_id) ... ok
+test_save_then_load (test_storage.StorageTest.test_save_then_load) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+exit=0

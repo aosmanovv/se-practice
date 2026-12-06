@@ -1,0 +1,17 @@
+$ python -m compileall -q expenses tests
+exit=0
+$ python -m expenses --help
+usage: ledger [-h] {add,list,summary,remove} ...
+
+Pocket Ledger: track your expenses
+
+positional arguments:
+  {add,list,summary,remove}
+    add                 add an expense
+    list                list expenses
+    summary             totals by category
+    remove              remove an expense by id
+
+options:
+  -h, --help            show this help message and exit
+exit=0
