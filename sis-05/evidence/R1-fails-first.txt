@@ -1,0 +1,18 @@
+$ python -m unittest discover -s tests -v -k R1
+test_R1_remove_existing_id_still_works (test_cli.CliTest.test_R1_remove_existing_id_still_works) ... ok
+test_R1_remove_missing_id_fails_and_keeps_the_file (test_cli.CliTest.test_R1_remove_missing_id_fails_and_keeps_the_file) ... FAIL
+
+======================================================================
+FAIL: test_R1_remove_missing_id_fails_and_keeps_the_file (test_cli.CliTest.test_R1_remove_missing_id_fails_and_keeps_the_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/w/sis-05/project/tests/test_cli.py", line 43, in test_R1_remove_missing_id_fails_and_keeps_the_file
+    self.assertNotEqual(code, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (failures=1)
+exit=1

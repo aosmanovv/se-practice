@@ -1,0 +1,52 @@
+$ python -B -m compileall -q expenses tests
+exit=0
+$ python -B -m expenses add 1500 food --note lunch --date 2026-12-01
+Added #1: 1500.00 food
+exit=0
+$ python -B -m expenses add 900 transport --date 2026-12-02
+Added #2: 900.00 transport
+exit=0
+$ python -B -m expenses list
+ ID  DATE            AMOUNT  CATEGORY      NOTE
+  1  2026-12-01     1500.00  food          lunch
+  2  2026-12-02      900.00  transport     
+Total: 2400.00
+exit=0
+$ python -B -m expenses summary
+food             1500.00
+transport         900.00
+TOTAL            2400.00
+exit=0
+$ python -B -m expenses remove 2
+Removed #2
+exit=0
+$ python -B -m expenses list
+ ID  DATE            AMOUNT  CATEGORY      NOTE
+  1  2026-12-01     1500.00  food          lunch
+Total: 1500.00
+exit=0
+$ python -B -m expenses remove 3
+No expense #3: nothing removed
+exit=1
+$ python -B -m expenses add nan food
+usage: ledger [-h] {add,list,summary,remove} ...
+ledger: error: amount must be a finite number above 0, got 'nan'
+exit=2
+$ imports used in expenses/ and tests/
+from contextlib
+from datetime
+from expenses
+from expenses.cli
+from unittest
+import argparse
+import io
+import json
+import math
+import os
+import sys
+import tempfile
+import unittest
+$ ls requirements.txt pyproject.toml
+ls: cannot access 'requirements.txt': No such file or directory
+ls: cannot access 'pyproject.toml': No such file or directory
+exit=2
