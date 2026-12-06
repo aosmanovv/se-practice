@@ -37,7 +37,8 @@ export function availabilityReason(request: BookingRequest): ReasonCode {
   if (!Number.isFinite(start) || !Number.isFinite(end)) return 'invalid_time'
   if (start < 0 || end > DAY_END) return 'invalid_time'
   if (start >= end) return 'invalid_time'
-  if (start < now) return 'past_time'
+  // Week 12 contract (README 3.3): the start must be strictly after now; start = now is past_time.
+  if (start <= now) return 'past_time'
 
   // AC2: at most 120 minutes
   if (end - start > MAX_DURATION) return 'too_long'
@@ -52,6 +53,37 @@ export function availabilityReason(request: BookingRequest): ReasonCode {
 
   // AC5: nothing above changes `bookings`
   return 'available'
+}
+
+// Week 12 contract: the request as a start and a whole-minute duration (end = start + duration).
+// Validation of the raw text happens in validation.ts; this function only decides.
+export type DurationRequest = {
+  start: number // minutes since midnight
+  durationMinutes: number
+  now: number // minutes since midnight
+  roomBlocked: boolean
+  bookings: readonly Booking[]
+}
+
+export type Decision = {
+  isAvailable: boolean
+  reasonCode: ReasonCode
+}
+
+export function checkAvailability(request: DurationRequest): Decision {
+  const { start, durationMinutes, now, roomBlocked, bookings } = request
+  // Rule 1 (invalid_time): the duration must be a whole number above 0, and the end inside the day.
+  if (!Number.isInteger(durationMinutes) || durationMinutes <= 0) {
+    return { isAvailable: false, reasonCode: 'invalid_time' }
+  }
+  const reasonCode = availabilityReason({
+    start,
+    end: start + durationMinutes,
+    now,
+    blocked: roomBlocked,
+    bookings: [...bookings],
+  })
+  return { isAvailable: reasonCode === 'available', reasonCode }
 }
 
 export function canBook(request: BookingRequest): Result {

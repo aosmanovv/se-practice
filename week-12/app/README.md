@@ -1,6 +1,8 @@
 # Smart Campus Room Availability Checker
 
-React + TypeScript (Vite). One fictional room, fictional bookings, no login, no database.
+React + TypeScript (Vite). One fictional room (Room A-101), fixed bookings B1 10:00-11:00 and B2 14:00-15:00, no login, no database.
+
+Week 12 contract: start + duration in, `isAvailable`, `reasonCode`, `message` out. Validation `src/validation.ts`, rules `src/booking.ts` (`checkAvailability`), display `src/App.tsx` + `src/message.ts`. T1-T8: `src/contract.test.ts`.
 
 - `npm install`, `npm run dev`, `npm test`, `npm run build`
 

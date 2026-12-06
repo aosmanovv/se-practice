@@ -31,7 +31,8 @@ label.checkbox {
   gap: 8px;
 }
 
-input[type='time'] {
+input[type='time'],
+input[type='text'] {
   padding: 8px;
   font-size: 16px;
 }
@@ -45,8 +46,36 @@ button {
 .result {
   padding: 12px;
   border-radius: 8px;
+  margin: 16px 0;
+}
+
+.result p {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.result .decision {
   font-weight: bold;
+  font-size: 18px;
   text-align: center;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+  margin: 8px 0 0;
+  font-family: ui-monospace, monospace;
+  font-size: 14px;
+}
+
+.fields dd {
+  margin: 0;
+}
+
+input {
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 .result.ok {
