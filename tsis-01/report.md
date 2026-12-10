@@ -346,12 +346,25 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| Lighthouse (Chrome DevTools) | Performance, accessibility, best practices, SEO on the local build | _(fill once deployed, re-run against the public URL)_ |
-| W3C Markup Validator | HTML5 validity of `index.html` | _(fill: paste validator output)_ |
-| axe DevTools | Automated accessibility rules (contrast, landmarks, labels) | _(fill: paste axe output)_ |
+| Lighthouse (PageSpeed Insights, desktop) | Performance, accessibility, best practices, SEO on the public URL https://amal-portfolio.infinityfreeapp.com | 100 / 100 / 100 / 100. Two diagnostics, both informational: render-blocking requests (style.css, i18n.js) and the network dependency tree (the lang/*.json fetch). Report: https://pagespeed.web.dev/analysis/https-amal-portfolio-infinityfreeapp-com/0s1c5hm0boxzguu8zlzjak?form_factor=desktop |
+| W3C Nu HTML Checker (vnu.jar 20.6.30, run locally) | HTML5 validity of `site/index.html` (byte-identical to the deployed commit 3bbcbc3) and CSS of `site/css/style.css` | HTML: no errors, no warnings. CSS: 1 error, `backdrop-filter` reported as unknown. This 2020 validator build predates the property; current browsers support it. Kept as is. The online validator.w3.org was not used because it shows a bot check before fetching the URL |
+| axe-core 4.14.1 (via Playwright/Chromium) | WCAG 2.0 A/AA, WCAG 2.1 AA and best-practice rules, run once per language after switching KK, RU and EN | 0 violations in every language, 36 passing rules each, 0 incomplete. Run on the same files served locally, because the workspace cannot reach the InfinityFree host |
 
 ```text
-(paste here)
+Lighthouse via PageSpeed Insights, desktop, https://amal-portfolio.infinityfreeapp.com/ (2026-12-11)
+Performance: 100   Accessibility: 100   Best Practices: 100   SEO: 100
+FCP 0.9 s   LCP 0.9 s   TBT 0 ms   CLS 0.021   Speed Index 0.9 s
+
+vnu.jar 20.6.30
+== index.html ==
+index.html: no errors, no warnings
+== style.css ==
+"file:/.../site/css/style.css":40.28-40.28: error: CSS: "backdrop-filter": Property "backdrop-filter" doesn't exist.
+
+axe-core 4.14.1, tags wcag2a wcag2aa wcag21aa best-practice
+[kk] violations=0 [] passes=36 incomplete=[]
+[ru] violations=0 [] passes=36 incomplete=[]
+[en] violations=0 [] passes=36 incomplete=[]
 ```
 
 ### 7.4 Manual user test
@@ -450,7 +463,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| L11 | §7.3 automated checks (Lighthouse, W3C, axe) on the public URL and §7.4 a test with another person are not done yet; they will be filled in before the deadline |
+| L11 | §7.4 a test with another person is not done yet; it will be filled in before the deadline (§7.3 is done) |
 | L15 | §10 reflection must be written by me without the assistant; not written yet |
 
 ---
