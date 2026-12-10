@@ -1,0 +1,19 @@
+%% TSIS #01 - Use-case diagram: Personal Website
+%% Actor: Visitor. The site has no backend and no authenticated area, so every
+%% use case is read-only navigation/content consumption plus the one interactive control
+%% (the language switch).
+
+graph TD
+    Visitor((Visitor))
+
+    Visitor --> UC1[View home section]
+    Visitor --> UC2[View about-me section]
+    Visitor --> UC3[View interests section]
+    Visitor --> UC4[View contact section]
+    Visitor --> UC5[Switch site language]
+    Visitor --> UC6[Open external portfolio link]
+    Visitor --> UC7[Open GitHub contact link]
+
+    UC5 -.includes.-> UC8[Load lang/&lt;code&gt;.json]
+    UC5 -.includes.-> UC9[Persist choice in localStorage]
+    UC1 -.includes.-> UC8

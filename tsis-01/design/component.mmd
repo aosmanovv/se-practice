@@ -1,0 +1,30 @@
+%% TSIS #01 - Component diagram: Personal Website
+%% Static site: no server-side component, no database. i18n.js is the only
+%% "logic" component; everything else is static markup/content/style.
+
+graph LR
+    subgraph Browser["Visitor's browser"]
+        HTML["index.html\n(semantic structure, data-i18n hooks)"]
+        CSS["css/style.css\n(layout, theme, responsive rules)"]
+        JS["js/i18n.js\n(language-switch controller)"]
+    end
+
+    subgraph Content["Static content files"]
+        KK["lang/kk.json"]
+        RU["lang/ru.json"]
+        EN["lang/en.json"]
+    end
+
+    subgraph External["External, third-party"]
+        PORT["todyhehe.github.io/Yoyo\n(art portfolio, linked out)"]
+        GH["github.com/aosmanovv\n(contact profile, linked out)"]
+    end
+
+    HTML -- loads --> CSS
+    HTML -- loads --> JS
+    JS -- fetch(lang/kk.json) --> KK
+    JS -- fetch(lang/ru.json) --> RU
+    JS -- fetch(lang/en.json) --> EN
+    JS -- "applyTranslations()" --> HTML
+    HTML -- "<a href>" --> PORT
+    HTML -- "<a href>" --> GH
