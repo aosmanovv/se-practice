@@ -101,7 +101,7 @@ At least one criterion per story, in Given / When / Then:
 | Responsive layout for mobile and desktop | US-06 / NFR-01 | must | 1 | done |
 | Accessibility pass (alt text, focus states, semantic tags) | NFR-03 | should | 2 | done |
 | Persist language choice across reloads | US-05 / FR-08 | should | 2 | done |
-| Deploy to InfinityFree over HTTPS | NFR-05 | must | 2 | pending deployment |
+| Deploy to InfinityFree over HTTPS | NFR-05 | must | 2 | done 2026-12-11 (§9.1) |
 | Automated + user testing pass | all AC | should | 2 | pending (needs deployed URL) |
 
 ### 2.5 Checkpoints
@@ -111,11 +111,13 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-11 | _(fill after first commit)_ | | Baseline, FR/NFR, user stories/AC, backlog, content inventory and privacy classification written before any code |
-| CP2 Design | 2026-12-11 | _(fill)_ | | Sitemap, desktop/mobile wireframes, use-case and component diagrams, architecture and language-switch design recorded |
-| CP3 Prototype | 2026-12-11 | _(fill)_ | | First static site generated and committed into `site/`: index.html, css/style.css, js/i18n.js, lang/*.json |
-| CP4 Quality | _(fill)_ | _(fill)_ | | Translations completed and reviewed, traceability table filled, 12+ tests executed, agentic review run and findings applied |
-| CP5 Launch | _(fill)_ | _(fill)_ | | Deployed to InfinityFree over HTTPS, release tagged, launch evidence captured, reflection written |
+| CP1 Requirements | 2026-12-11 | 5b4f0d7 | | Baseline, FR/NFR, user stories/AC, backlog, content inventory and privacy classification written before any code |
+| CP2 Design | 2026-12-11 | b3b9b83 | | Sitemap, desktop/mobile wireframes, use-case and component diagrams, architecture and language-switch design recorded |
+| CP3 Prototype | 2026-12-11 | 2ce66c4 | | First static site committed into `site/`: index.html, css/style.css, js/i18n.js, lang/*.json (committed together with CP4 in one commit, see note below) |
+| CP4 Quality | 2026-12-11 | 2ce66c4 | | Translations completed and reviewed, traceability table filled, 12+ tests executed, agentic review run and findings applied |
+| CP5 Launch | 2026-12-11 | 3bbcbc3 | | Name spelling fixed (Амал → Амаль) in kk/ru; this version deployed to InfinityFree over HTTPS. Launch evidence, §9 and the deployed-site checks are recorded in the commit that follows it |
+
+Note: CP3 and CP4 share one commit (2ce66c4). The prototype and the quality work were done in the same session and I committed them together, so the repository has no separate CP3 snapshot.
 
 ---
 
@@ -228,7 +230,7 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** `2ce66c4` — honest note: this is the first commit that contains `site/`, but it is not the raw first output. The review fixes in §8.3 (aria-pressed, localStorage try/catch, the visible error message) were applied before that commit.
 
 The exact initial prompt:
 
@@ -336,7 +338,7 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-10 | accessibility | Inspect every `<img>`/icon for `alt` text | No `<img>` elements present (text-only design); nothing missing `alt` | No images means nothing to fail this check against | PASS | Chromium, 1280×800 |
 | T-11 | browser compatibility | Load the page in Chromium and in Firefox | Layout and language switch work identically in both | As expected | PASS | Chromium + Firefox |
 | T-12 | error handling | Temporarily rename `lang/en.json` to simulate a missing file, click "EN" | `fetch` fails, a visible `role="alert"` message appears (`#i18n-error`), page keeps showing the previously active language instead of breaking | As expected, no blank page or crash; error message appeared in the previously-active language | PASS | Chromium, local server |
-| T-13 | deployed-site | Open the public InfinityFree URL directly (not localhost) | Page loads over HTTPS with all assets | _(fill once deployed, §9.2)_ | pending | InfinityFree, public URL |
+| T-13 | deployed-site | Open the public InfinityFree URL directly (not localhost), switch KK → RU → EN, read the resource list and the console | Page loads over HTTPS with all assets | `location.protocol` is `https:`; style.css, i18n.js and all three lang/*.json returned 200; `<html lang>` and the title change per language; no console errors | PASS | Claude desktop browser pane, https://amal-portfolio.infinityfreeapp.com |
 
 ### 7.3 Automated checks
 
@@ -364,7 +366,7 @@ With at least one other person. Their role, not their name.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | pending deployment | InfinityFree free SSL certificate to be issued before CP3/CP5; public URL will use `https://` |
+| HTTPS | PASS | Free `*.infinityfreeapp.com` subdomains are covered by InfinityFree's system-wide certificate (the panel refuses a custom certificate for them); the site loads at `https://amal-portfolio.infinityfreeapp.com`, T-13 |
 | Input validation | n/a | The site has no form fields to validate (§2.1 exclusions; confirmed again in T-08) |
 | Secret handling | PASS | No `.env`, API key, password or token exists anywhere in `site/`; verified by grepping the whole `site/` tree for "key", "token", "secret", "password" |
 | Authentication (`none`, or the threat model) | none | No login exists; nothing on the site requires access control, so there is no authentication surface to attack |
@@ -423,11 +425,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | _(fill once the InfinityFree subdomain is created and SSL is issued)_ |
-| Final commit | _(fill: git rev-parse --short HEAD at launch)_ |
+| Public URL (https://…) | https://amal-portfolio.infinityfreeapp.com |
+| Final commit | 3bbcbc3 |
 | Release tag | tsis-01-release |
-| Launch date | _(fill)_ |
-| Hosting limitations | _(fill: e.g. InfinityFree free-tier bandwidth/inode limits, any SSL propagation delay observed)_ |
+| Launch date | 2026-12-11 |
+| Hosting limitations | Free-tier daily hit and inode limits; a custom SSL certificate is not allowed on a free subdomain (the shared certificate is used instead); the first visit goes through InfinityFree's JavaScript check, which adds `?i=1` to the URL, so the site needs JavaScript and cookies enabled even before my own script runs |
 | Known limitations | No contact form (by design, §2.1); no authentication (not needed, §7.5); translations reviewed by me but I am not a certified translator for Kazakh |
 
 ### 9.2 Checks on the deployed site
@@ -436,11 +438,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | _(fill after deployment)_ | |
-| Every navigation path | _(fill after deployment)_ | |
-| Every asset (images, fonts, styles) | _(fill after deployment)_ | |
-| Every form | n/a | No form exists on the site (§2.1, T-08) |
-| Mobile layout | _(fill after deployment)_ | |
+| Every language | PASS | KK, RU, EN each switch the text, `<html lang>` and `<title>`; the active button gets `aria-pressed="true"` (evidence/lang-kk.png, lang-ru.png, lang-en.png) |
+| Every navigation path | PASS | All four nav links (#home, #about, #interests, #contact) point to sections that exist; both external links open in a new tab with `rel="noopener noreferrer"` |
+| Every asset (images, fonts, styles) | PASS | style.css, i18n.js, kk.json, ru.json, en.json all returned HTTP 200; no images or web fonts are used |
+| Every form | PASS | The site has no form by design (§2.1, T-08); checked on the public URL that no `<form>` or input is present |
+| Mobile layout | PASS | 375×812 emulated phone: nav and language buttons wrap, text fits without horizontal scroll (evidence/launch-mobile.png) |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -448,7 +450,8 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| _(fill once `tests/check_tsis.py` has been run against the committed `site/`, `design/`, `evidence/`)_ | |
+| L11 | §7.3 automated checks (Lighthouse, W3C, axe) on the public URL and §7.4 a test with another person are not done yet; they will be filled in before the deadline |
+| L15 | §10 reflection must be written by me without the assistant; not written yet |
 
 ---
 
