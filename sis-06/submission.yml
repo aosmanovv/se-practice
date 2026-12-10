@@ -45,7 +45,7 @@ checker:                        # from your LAST run of python tests/check_sis.p
   pass: 22
   fail: 0
   error: 0
-  commit: c306b42
+  commit: 5d4c543
   known_fails: []
 
 review_findings:
