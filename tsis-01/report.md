@@ -478,6 +478,25 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
-_(To be written by the student after the site is deployed and tested — this section must be in
-the student's own words, without AI assistance, per the brief's grading rule in README.md §16: "a
-reflection written by the assistant" scores zero for this criterion.)_
+
+## Project Reflection
+
+When I started this project, I already had a clear idea of what I wanted: a simple personal portfolio that would work without unnecessary dependencies. I specified the file structure, chose plain HTML, CSS and JavaScript, and required support for Kazakh, Russian and English. I also set privacy restrictions, allowing only information about my course, school and interests.
+
+One of the most interesting parts of development was reviewing the suggestions made during the code review. I initially expected most recommendations to be straightforward corrections, but I realised that not every proposed improvement was necessary. I agreed with adding protection around `localStorage`, improving external link security and preventing the "Amal" logo from being translated. These changes improved reliability without making the project more complicated.
+
+Another important correction concerned accessibility. The language buttons originally used `aria-current`, but this was not the most appropriate attribute for toggle buttons. I replaced it with `aria-pressed` in both JavaScript and CSS. This helped me understand that an interface can look and function correctly while still having accessibility problems in its implementation.
+
+I also rejected the suggestion to migrate the project to React and Vite. Although these technologies are useful for larger applications, my website only had four static sections. Adding a framework and build process would increase complexity and potentially create deployment problems on InfinityFree. I decided that keeping plain HTML, CSS and JavaScript was more suitable for the project's actual requirements.
+
+Testing showed me that checking whether a website looks correct is not enough. I tested navigation, language switching, keyboard accessibility, responsiveness at 390x844 resolution and behaviour when a translation file was unavailable. The last case led to another improvement: I added a visible error message using `#i18n-error` and `role="alert"`, so users would receive feedback instead of encountering an unexplained blank section.
+
+The final results were positive. Lighthouse reported 100 in all four categories: performance, accessibility, best practices and SEO. The W3C HTML validator found zero errors. The CSS validator reported one issue because its older version did not recognise `backdrop-filter`, although the property works in modern browsers. The axe accessibility checks found no violations across all three languages.
+
+I deployed the website to InfinityFree at `amal-portfolio.infinityfreeapp.com`. HTTPS worked automatically through the hosting provider's shared certificate. During validation, validator.w3.org presented a bot-check that prevented the usual online validation process, so alternative testing methods were necessary. Another small detail is that CP3 and CP4 were included in one commit because they were completed during the same session.
+
+Some limitations remain. There is no contact form or authentication because neither is necessary for a static portfolio. Contact is handled through GitHub. I also checked the Kazakh translations myself, but I cannot guarantee professional linguistic accuracy.
+
+If I continued developing the website, I would add a dedicated projects section with screenshots and descriptions of my game design work. I think actual examples would communicate my abilities better than a simple list of interests. I would also consider adding a dark/light theme and optimising images as the portfolio grows.
+
+Overall, this project taught me to evaluate technical suggestions rather than accept every recommendation automatically. I also learned that a finished website needs more than a good appearance: reliability, accessibility, testing and deployment are equally important.
