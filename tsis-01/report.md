@@ -276,9 +276,9 @@ first four each at least once. Use the columns of your three languages.
 | Nav: Interests | navigation | Қызығушылықтар | Интересы | Interests |
 | Nav: Contact | navigation | Байланыс | Контакты | Contact |
 | CTA button: Learn more | button | Мен туралы көбірек білу | Узнать больше обо мне | Learn more about me |
-| Page `<title>` | metadata | Осман Амал — жеке сайт | Осман Амал — личный сайт | Osmanov Amal — Personal Website |
+| Page `<title>` | metadata | Османов Амаль — жеке сайт | Османов Амаль — личный сайт | Osmanov Amal — Personal Website |
 | `<meta name="description">` | metadata | (kk description, see lang/kk.json) | (ru description, see lang/ru.json) | (en description, see lang/en.json) |
-| Home greeting | content | Сәлем, мен Амалмын | Привет, я Амал | Hi, I'm Amal |
+| Home greeting | content | Сәлем, мен Амальмын | Привет, я Амаль | Hi, I'm Amal |
 | Footer privacy note | content | Бұл сайтта жеке деректер жарияланбайды | На этом сайте не публикуются личные данные | This site publishes no private data |
 | Portfolio link label | content | Портфолио (commissions.html) | Портфолио (commissions.html) | Portfolio (commissions.html) |
 | Language-load error message | validation | Тілді ауыстыру мүмкін болмады. Қайталап көріңіз. | Не удалось переключить язык. Попробуйте ещё раз. | Could not switch language. Please try again. |
