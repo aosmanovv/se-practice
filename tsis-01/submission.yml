@@ -1,0 +1,64 @@
+# tsis-01/submission.yml — your declaration for the TSIS (the brief's 04_Demo.txt, as facts).
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# NO CREDENTIALS of any kind: no passwords, no test accounts. A login is shown at the defence.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "tsis-01"           # do not edit
+
+student:
+  name: "Osmanov Amal"
+  student_id: "24B031961"
+  group: "17-19"
+  github: aosmanovv
+
+assistant:
+  tool: Claude Code (Agent SDK session)
+  model: claude-sonnet-5
+
+site:                           # exactly as in report.md section 9.1
+  url:                          # https://your-name.infinityfreeapp.com  - HTTPS, no student ID -- FILL AFTER DEPLOYMENT
+  final_commit:                 # FILL AFTER DEPLOYMENT: the commit the release was built from
+  release_tag: tsis-01-release
+  launch_date:                  # FILL AFTER DEPLOYMENT: YYYY-MM-DD
+  languages: [kk, ru, en]
+  authentication: none
+
+counts:                         # the checker prints these under --json "measured"
+  functional_requirements: 9
+  nonfunctional_requirements: 7
+  user_stories: 7
+  acceptance_criteria: 7
+  tests: 13
+  tests_passed: 12              # T-13 (deployed-site) is pending until the site is live
+  exchanges: 6
+
+checker:                        # from your LAST run of python tests/check_tsis.py
+  pass:                         # FILL: run tests/check_tsis.py and paste the numbers
+  fail:
+  error:
+  commit:                       # FILL: git rev-parse --short HEAD at the time you run the checker
+  known_fails: []               # FILL once the checker has been run; likely includes E1/E2 until evidence/ has deployed screenshots, and anything deployment-dependent
+
+review_findings:
+  - "NFR-05/security: site/index.html external links lacked rel=\"noopener noreferrer\" - reviewed, confirmed already present in the first generated output - accepted"
+  - "NFR-07/maintainability: nav__brand wordmark had no marker distinguishing it from translatable text - added data-i18n-skip attribute - accepted"
+  - "site/js/i18n.js: localStorage.getItem/setItem calls were unguarded and would throw in a browser with storage disabled - wrapped in try/catch (safeGetStoredLang/safeSetStoredLang) - accepted, fixed in commit (fill after CP4 commit)"
+  - "NFR-03/accessibility: language-switch buttons used an invented aria-current convention instead of the standard aria-pressed toggle state - corrected to aria-pressed in site/js/i18n.js and site/css/style.css, re-verified with Playwright - corrected"
+  - "Suggestion to rewrite the static site in React/Vite for \"better maintainability\" - rejected: brief allows plain HTML/CSS/JS, no state complexity justifies a framework, and a build step adds InfinityFree deployment risk (README.md FAQ)"
+
+honesty:
+  free_plans_only: yes
+  content_truthful: yes
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: yes
+  runs_unedited: yes
+  ai_usage_disclosed: yes

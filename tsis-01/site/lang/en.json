@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Osmanov Amal — Personal Website",
+    "description": "KBTU SITE student, interested in game design and digital art."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "interests": "Interests",
+    "contact": "Contact"
+  },
+  "home": {
+    "greeting": "Hi, I'm Amal",
+    "tagline": "3rd-year student at KBTU SITE. Interested in game design and digital art.",
+    "cta": "Learn more about me"
+  },
+  "about": {
+    "heading": "About me",
+    "education_label": "Education",
+    "education": "KBTU, School of Information Technology and Engineering (SITE), 3rd-year student.",
+    "focus_label": "Focus",
+    "focus": "Software development, in particular working with AI tools."
+  },
+  "interests": {
+    "heading": "Interests",
+    "gamedesign_title": "Game design",
+    "gamedesign_text": "I enjoy designing game mechanics and level layouts — from a paper sketch to a working prototype.",
+    "art_title": "Digital art",
+    "art_text": "In my free time I draw illustrations. You can see my portfolio here:",
+    "portfolio_link_text": "Portfolio (commissions.html)"
+  },
+  "contact": {
+    "heading": "Contact",
+    "text": "Reach me through my GitHub profile.",
+    "github_label": "GitHub"
+  },
+  "footer": {
+    "privacy": "This site publishes no private data (no student ID, phone number or address).",
+    "built_with": "Built with a vibe-coding platform."
+  },
+  "errors": {
+    "load_failed": "Could not switch language. Please try again."
+  }
+}

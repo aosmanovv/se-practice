@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Осман Амал — личный сайт</title>
+  <meta name="description" content="Студент ШИТиИ KBTU, интересуюсь геймдизайном и цифровым рисованием.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <span class="nav__brand" data-i18n-skip>Amal</span>
+      <ul class="nav__links">
+        <li><a href="#home" data-i18n="nav.home">Главная</a></li>
+        <li><a href="#about" data-i18n="nav.about">Обо мне</a></li>
+        <li><a href="#interests" data-i18n="nav.interests">Интересы</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Контакты</a></li>
+      </ul>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn" data-lang="kk" aria-label="Қазақша" aria-pressed="false">KK</button>
+        <button type="button" class="lang-btn" data-lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <p id="i18n-error" class="i18n-error" role="alert" hidden data-i18n="errors.load_failed">Could not switch language. Please try again.</p>
+    <section id="home" class="hero">
+      <h1 data-i18n="home.greeting">Привет, я Амал</h1>
+      <p data-i18n="home.tagline">Студент 3 курса ШИТиИ KBTU. Увлекаюсь геймдизайном и цифровым рисованием.</p>
+      <a href="#about" class="btn" data-i18n="home.cta">Узнать больше обо мне</a>
+    </section>
+
+    <section id="about" class="about">
+      <h2 data-i18n="about.heading">Обо мне</h2>
+      <dl class="about__facts">
+        <dt data-i18n="about.education_label">Образование</dt>
+        <dd data-i18n="about.education">KBTU, Школа информационных технологий и интеллектуальных систем (ШИТиИ), студент 3 курса.</dd>
+        <dt data-i18n="about.focus_label">Направление</dt>
+        <dd data-i18n="about.focus">Разработка программного обеспечения, в частности — работа с AI-инструментами.</dd>
+      </dl>
+    </section>
+
+    <section id="interests" class="interests">
+      <h2 data-i18n="interests.heading">Интересы</h2>
+      <div class="interests__grid">
+        <article class="interest-card">
+          <h3 data-i18n="interests.gamedesign_title">Геймдизайн</h3>
+          <p data-i18n="interests.gamedesign_text">Нравится придумывать игровые механики и уровни — от идеи на бумаге до прототипа.</p>
+        </article>
+        <article class="interest-card">
+          <h3 data-i18n="interests.art_title">Цифровое рисование</h3>
+          <p data-i18n="interests.art_text">В свободное время рисую иллюстрации. Портфолио можно посмотреть здесь:</p>
+          <a href="https://todyhehe.github.io/Yoyo/commissions.html" target="_blank" rel="noopener noreferrer" data-i18n="interests.portfolio_link_text">Портфолио (commissions.html)</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2 data-i18n="contact.heading">Контакты</h2>
+      <p data-i18n="contact.text">Для связи используйте мой профиль на GitHub.</p>
+      <p>
+        <span data-i18n="contact.github_label">GitHub</span>:
+        <a href="https://github.com/aosmanovv" target="_blank" rel="noopener noreferrer">github.com/aosmanovv</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.privacy">На этом сайте не публикуются личные данные (студенческий ID, телефон, адрес).</p>
+    <p data-i18n="footer.built_with">Создано с помощью vibe-coding платформы.</p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+</body>
+</html>
