@@ -1,0 +1,10 @@
+Title,Due date,Title valid?,Date valid?,Error,Duplicate of row,Status
+Buy groceries,2026-12-20,True,True,,,added
+Submit report,2026-12-11,True,True,,,added
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX,2026-12-25,True,True,,,added
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX,2026-12-25,False,True,title too long (max 100 characters),,rejected: title too long (max 100 characters)
+,2026-12-25,False,True,title is required,,rejected: title is required
+Call dentist,2026-13-01,True,False,invalid date format (expected YYYY-MM-DD),,rejected: invalid date format (expected YYYY-MM-DD)
+Pay rent,2026-12-15,True,True,,,added
+Pay rent,2026-12-15,True,True,,8,added (duplicate of row 8)
+Renew license,2020-01-01,True,False,due date is in the past,,rejected: due date is in the past
