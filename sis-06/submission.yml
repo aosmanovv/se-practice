@@ -1,0 +1,65 @@
+# sis-06/submission.yml — your declaration for this SIS.
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "sis-06"            # do not edit
+
+student:
+  name: "Osmanov Amal"
+  student_id: "24B031961"
+  group: "17-19"
+  github: aosmanovv
+
+assistant:
+  tool: Claude Code (Agent SDK session)
+  model: claude-sonnet-5
+
+app:                            # exactly as in report.md section 1
+  name: TaskPilot
+  language: python
+  lowcode_platform: "Spreadsheet with formulas (.xlsx / Google Sheets / LibreOffice Calc)"
+  starting_version: new
+
+counts:                         # the checker prints these under --json "measured"
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 6
+  findings_confirmed: 5
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: code-based
+  release: ready-with-conditions
+
+checker:                        # from your LAST run of python tests/check_sis.py
+  pass: 22
+  fail: 0
+  error: 0
+  commit: c306b42
+  known_fails: []
+
+review_findings:
+  - "finding 1: code/validate.py validate_title checked raw length before stripping whitespace - confirmed by direct call, fixed"
+  - "finding 4: code/validate.py DATE_RE matched non-ASCII Unicode digits, bypassing the YYYY-MM-DD ASCII contract - confirmed by direct call, fixed with re.ASCII"
+  - "finding 3: code/validate.py validate_due_date has no upper bound on due date (year 9999 accepted) - confirmed by CLI run, left as a remaining limitation (9.1)"
+  - "finding 2: output.py %s format-string 'injection' - tested directly with literal %s/%d in a title, text passed through unchanged - labelled unsupported"
+  - "finding 5: code/main.py STORE module-level singleton accumulates state across re-imports - confirmed, left as a remaining limitation (9.1)"
+
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
