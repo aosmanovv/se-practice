@@ -139,8 +139,9 @@ language version exists (`n/a` for an image without text).
 | Page favicon / logo text "Amal" | n/a | n/a | n/a | Plain text wordmark, no image asset | Original, no licence needed |
 | Projects: heading + two cards' text | yes | yes | yes | Written by me | Original text, no licence needed |
 | Projects: game screenshots (`img/game-1.jpg`, `img/game-2.jpg`) | n/a | n/a | n/a | Screenshots of my own game "The Language of Woes", submitted by me to Dungeon Game Jam SU 2026 on itch.io | My own work; itch.io link in the card points to the original submission |
-| Projects: art banner (`img/art-banner.jpg`) | n/a | n/a | n/a | My own digital sketch, sent to me by myself for this site | My own work |
-| Projects: two decorative line-doodle PNGs (`img/doodle-reach.png`, `img/doodle-wave.png`) | n/a | n/a | n/a | My own sketches, background removed; `aria-hidden="true"`, purely decorative | My own work |
+| Projects: full-width banner (`img/art-banner.jpg`) | n/a | n/a | n/a | My own digital sketch, shown uncropped at the top of the Projects section | My own work |
+| Projects: sketch gallery (`img/art-sketch-1.jpg`, `img/art-sketch-2.jpg`, `img/art-sketch-3.jpg`) | n/a | n/a | n/a | Photos of my own sketchbook pages; I chose the fragments myself | My own work |
+| Contact: decorative doodle PNG (`img/doodle-wave.png`) | n/a | n/a | n/a | My own sketch, background removed; `aria-hidden="true"`, purely decorative | My own work |
 
 ### 3.2 Personal details
 
@@ -339,7 +340,7 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-07 | links | Click the GitHub link in Contact | Opens github.com/aosmanovv in a new tab | As expected | PASS | Chromium, 1280×800 |
 | T-08 | forms | Attempt to find a form element on the page | None exists (by design, §2.1) | No form present, nothing to submit or validate | PASS | Chromium, 1280×800 |
 | T-09 | accessibility | Tab through every interactive element | Each nav link, language button and external link receives visible focus in a sensible order | As expected | PASS | Chromium, 1280×800 |
-| T-10 | accessibility | After the Projects section was added, inspect every `<img>` for `alt` text in all three languages | Meaningful images (game screenshots, art banner) have real, per-language `alt` via a new `data-i18n-alt` attribute; purely decorative doodles have `alt=""` and `aria-hidden="true"` | All five images checked in KK/RU/EN with axe-core: 0 violations, 39 passing rules (up from 36 before the images existed) | PASS | Chromium, 1280×800 + axe-core 4.14.1 |
+| T-10 | accessibility | After the Projects section was added, inspect every `<img>` for `alt` text in all three languages | Meaningful images (game screenshots, banner, three gallery sketches) have real, per-language `alt` via a new `data-i18n-alt` attribute; the decorative doodle has `alt=""` and `aria-hidden="true"` | All seven images checked in KK/RU/EN with axe-core: 0 violations, 39 passing rules (up from 36 before the images existed) | PASS | Chromium, 1280×800 + axe-core 4.14.1 |
 | T-11 | browser compatibility | Load the page in Chromium and in Firefox | Layout and language switch work identically in both | As expected | PASS | Chromium + Firefox |
 | T-12 | error handling | Temporarily rename `lang/en.json` to simulate a missing file, click "EN" | `fetch` fails, a visible `role="alert"` message appears (`#i18n-error`), page keeps showing the previously active language instead of breaking | As expected, no blank page or crash; error message appeared in the previously-active language | PASS | Chromium, local server |
 | T-13 | deployed-site | Open the public InfinityFree URL directly (not localhost), switch KK → RU → EN, read the resource list and the console | Page loads over HTTPS with all assets | `location.protocol` is `https:`; style.css, i18n.js and all three lang/*.json returned 200; `<html lang>` and the title change per language; no console errors | PASS | Claude desktop browser pane, https://amal-portfolio.infinityfreeapp.com |
@@ -351,8 +352,8 @@ The tool, what it checked, and its real output or score.
 | Tool | What it checked | Result |
 | --- | --- | --- |
 | Lighthouse (PageSpeed Insights, desktop) | Performance, accessibility, best practices, SEO on the public URL https://amal-portfolio.infinityfreeapp.com | 100 / 100 / 100 / 100. Two diagnostics, both informational: render-blocking requests (style.css, i18n.js) and the network dependency tree (the lang/*.json fetch). Report: https://pagespeed.web.dev/analysis/https-amal-portfolio-infinityfreeapp-com/0s1c5hm0boxzguu8zlzjak?form_factor=desktop |
-| W3C Nu HTML Checker (vnu.jar 20.6.30, run locally) | HTML5 validity of `site/index.html` (byte-identical to the deployed commit 3bbcbc3) and CSS of `site/css/style.css` | HTML: no errors, no warnings. CSS: 1 error, `backdrop-filter` reported as unknown. This 2020 validator build predates the property; current browsers support it. Kept as is. The online validator.w3.org was not used because it shows a bot check before fetching the URL |
-| axe-core 4.14.1 (via Playwright/Chromium) | WCAG 2.0 A/AA, WCAG 2.1 AA and best-practice rules, run once per language after switching KK, RU and EN | 0 violations in every language, 36 passing rules each, 0 incomplete. Run on the same files served locally, because the workspace cannot reach the InfinityFree host |
+| W3C Nu HTML Checker (vnu.jar 20.6.30, run locally) | HTML5 validity of `site/index.html` and CSS of `site/css/style.css`, run on the final local files after the Projects section was added | HTML: no errors, no warnings. CSS: 2 errors, `backdrop-filter` and `aspect-ratio` reported as unknown. This 2020 validator build predates both properties; current browsers support them. Kept as is. The online validator.w3.org was not used because it shows a bot check before fetching the URL |
+| axe-core 4.14.1 (via Playwright/Chromium) | WCAG 2.0 A/AA, WCAG 2.1 AA and best-practice rules, run once per language after switching KK, RU and EN | 0 violations in every language, 39 passing rules each, 0 incomplete. Run on the same files served locally, because the workspace cannot reach the InfinityFree host |
 
 ```text
 Lighthouse via PageSpeed Insights, desktop, https://amal-portfolio.infinityfreeapp.com/ (2026-12-11)
@@ -364,11 +365,12 @@ vnu.jar 20.6.30
 index.html: no errors, no warnings
 == style.css ==
 "file:/.../site/css/style.css":40.28-40.28: error: CSS: "backdrop-filter": Property "backdrop-filter" doesn't exist.
+"file:/.../site/css/style.css":240.17-240.20: error: CSS: "aspect-ratio": Property "aspect-ratio" doesn't exist.
 
 axe-core 4.14.1, tags wcag2a wcag2aa wcag21aa best-practice
-[kk] violations=0 [] passes=36 incomplete=[]
-[ru] violations=0 [] passes=36 incomplete=[]
-[en] violations=0 [] passes=36 incomplete=[]
+[kk] violations=0 [] passes=39 incomplete=[]
+[ru] violations=0 [] passes=39 incomplete=[]
+[en] violations=0 [] passes=39 incomplete=[]
 ```
 
 ### 7.4 Manual user test
@@ -457,9 +459,9 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | --- | --- | --- |
 | Every language | pending redeploy | Verified locally after the Projects section and its image `alt` text were added (axe: 0 violations, 39 passes in each of KK/RU/EN); the live URL still serves the pre-Projects build and needs re-uploading |
 | Every navigation path | pending redeploy | Locally, all five nav links (#home, #about, #interests, #projects, #contact) point to sections that exist; the itch.io and portfolio links open in a new tab with `rel="noopener noreferrer"`; not yet re-checked on the live URL |
-| Every asset (images, fonts, styles) | pending redeploy | Locally, style.css, i18n.js, kk/ru/en.json and the five new files in `img/` (game-1.jpg, game-2.jpg, art-banner.jpg, doodle-reach.png, doodle-wave.png) all load with no 404s; not yet re-checked on the live URL |
+| Every asset (images, fonts, styles) | pending redeploy | Locally, style.css, i18n.js, kk/ru/en.json and the seven files in `img/` (game-1.jpg, game-2.jpg, art-banner.jpg, art-sketch-1.jpg, art-sketch-2.jpg, art-sketch-3.jpg, doodle-wave.png) all load with no 404s; not yet re-checked on the live URL |
 | Every form | PASS | The site has no form by design (§2.1, T-08) |
-| Mobile layout | pending redeploy | Locally at 375×812 the Projects section stacks correctly and the decorative doodles are hidden below 700px width; not yet re-checked on the live URL |
+| Mobile layout | pending redeploy | Locally at 390×844 the banner scales to the screen width, the sketch gallery keeps its mosaic layout and each tile opens the full image; not yet re-checked on the live URL |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 

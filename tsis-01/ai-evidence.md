@@ -306,3 +306,46 @@ was the safer reading of "if in doubt, leave out the risky one" that I'd asked f
 the resulting banner and project cards myself before accepting them. The new `data-i18n-alt`
 convention is a reasonable, minimal extension of the existing `data-i18n` pattern rather than a
 separate ad-hoc mechanism, which keeps `i18n.js` maintainable (NFR-07).
+
+## Exchange 8
+
+| | |
+| --- | --- |
+| Phase | implementation |
+| Tool and model | Claude Code (Agent SDK session), claude-sonnet-5 / claude-opus-5-5 |
+| Date | 2026-12-11 |
+| Context given (files, requirements, constraints) | My review of the Exchange 7 result: the banner did not read as a banner, the two transparent doodles were too small to notice, and the rest of my sketches were not shown as a gallery. Over several short rounds I checked screenshots and gave corrections, and in the end I supplied my own two crops of the sketchbook pages that I wanted in the gallery. |
+
+### Prompt
+
+```text
+The girl-with-finger image should be a real banner, not just sit inside a card. The transparent
+PNGs should be placed so they are actually visible, as decoration. The rest of my images should
+be in a proper gallery. Do not use the drawing with the middle finger. Show me a screenshot before
+committing anything, and do not push until I say so.
+```
+
+### Response
+
+```text
+[... the assistant moved the banner out of the art card and showed it uncropped at full width at
+the top of the Projects section; re-cut both doodle PNGs from the original files to the bounding
+box of the drawing (the "wave" doodle had been only 28x39 px inside a 160x113 canvas, which is why
+it was invisible); placed one doodle next to the hero text and one next to the contact text; and
+built a three-image sketch gallery as a mosaic (one tall tile on the left, two stacked on the
+right) whose column and row sizes follow the sketches' own proportions, with each tile linking to
+the full image. Per-language alt text was added for every new image. vnu.jar: HTML clean, CSS only
+the two known false positives; axe-core: 0 violations in KK/RU/EN.]
+```
+
+### My evaluation
+
+The first attempt in this round was wrong in a way that mattered: the assistant mixed up two of my
+drawings and used the one with a middle-finger gesture as the banner. I caught it from the preview
+screenshot, and because nothing had been pushed yet it undid those two local commits, so the image
+never reached GitHub or the hosting. After that I asked for a screenshot before every commit and
+corrected the result several times: I had it remove the doodle from the hero because it looked
+odd on mobile, and I replaced its over-tight sketch crops with fragments I chose myself, since its
+crops left almost nothing of the drawings visible. The final layout is what I approved from the
+screenshots. The lesson for me is that I need to check images myself, not trust the description of
+which file is which.

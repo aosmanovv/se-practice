@@ -61,6 +61,10 @@
     <section id="projects" class="projects">
       <h2 data-i18n="projects.heading">Проекты</h2>
 
+      <figure class="projects__banner">
+        <img src="img/art-banner.jpg" data-i18n-alt="projects.art_banner_alt" alt="A grayscale digital sketch of a girl with her finger near her nose" width="1600" height="752">
+      </figure>
+
       <article class="project-card">
         <h3 data-i18n="projects.game_title">The Language of Woes</h3>
         <p data-i18n="projects.game_text">Моя игра с геймджема Dungeon Game Jam SU 2026: расшифровка проклятого шифра, чтобы оценивать принесённые артефакты.</p>
@@ -71,24 +75,28 @@
         <a href="https://itch.io/jam/dungeon-game-jam-su-2026/rate/5523252" target="_blank" rel="noopener noreferrer" data-i18n="projects.game_link_text">Игра на itch.io</a>
       </article>
 
-      <article class="project-card project-card--art">
-        <img class="project-card__banner" src="img/art-banner.jpg" data-i18n-alt="projects.art_banner_alt" alt="A grayscale digital sketch portrait" width="1000" height="470" loading="lazy">
+      <article class="project-card">
         <h3 data-i18n="projects.art_title">Цифровое рисование и скетчи</h3>
         <p data-i18n="projects.art_text">Часть иллюстраций и скетчей из личного портфолио.</p>
+        <div class="art-gallery">
+          <a href="img/art-sketch-1.jpg" target="_blank" rel="noopener"><img src="img/art-sketch-1.jpg" data-i18n-alt="projects.art_sketch1_alt" alt="A pen sketch of a character with extra arms" width="561" height="850" loading="lazy"></a>
+          <a href="img/art-sketch-2.jpg" target="_blank" rel="noopener"><img src="img/art-sketch-2.jpg" data-i18n-alt="projects.art_sketch2_alt" alt="A pen sketch of two characters" width="640" height="640" loading="lazy"></a>
+          <a href="img/art-sketch-3.jpg" target="_blank" rel="noopener"><img src="img/art-sketch-3.jpg" data-i18n-alt="projects.art_sketch3_alt" alt="A pen sketch of a boy in a cap next to a polaroid photo" width="629" height="514" loading="lazy"></a>
+        </div>
         <a href="https://todyhehe.github.io/Yoyo/commissions.html" target="_blank" rel="noopener noreferrer" data-i18n="interests.portfolio_link_text">Портфолио (commissions.html)</a>
       </article>
-
-      <img class="doodle doodle--reach" src="img/doodle-reach.png" alt="" aria-hidden="true" width="260" height="183" loading="lazy">
-      <img class="doodle doodle--wave" src="img/doodle-wave.png" alt="" aria-hidden="true" width="160" height="113" loading="lazy">
     </section>
 
     <section id="contact" class="contact">
-      <h2 data-i18n="contact.heading">Контакты</h2>
-      <p data-i18n="contact.text">Для связи используйте мой профиль на GitHub.</p>
-      <p>
-        <span data-i18n="contact.github_label">GitHub</span>:
-        <a href="https://github.com/aosmanovv" target="_blank" rel="noopener noreferrer">github.com/aosmanovv</a>
-      </p>
+      <div class="contact__text">
+        <h2 data-i18n="contact.heading">Контакты</h2>
+        <p data-i18n="contact.text">Для связи используйте мой профиль на GitHub.</p>
+        <p>
+          <span data-i18n="contact.github_label">GitHub</span>:
+          <a href="https://github.com/aosmanovv" target="_blank" rel="noopener noreferrer">github.com/aosmanovv</a>
+        </p>
+      </div>
+      <img class="doodle doodle--contact" src="img/doodle-wave.png" alt="" aria-hidden="true" width="360" height="487" loading="lazy">
     </section>
   </main>
 

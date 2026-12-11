@@ -38,7 +38,7 @@ counts:                         # the checker prints these under --json "measure
   acceptance_criteria: 7
   tests: 13
   tests_passed: 13
-  exchanges: 7
+  exchanges: 8
 
 checker:                        # from your LAST run of python tests/check_tsis.py
   pass: 25
