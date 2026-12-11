@@ -44,7 +44,7 @@ checker:                        # from your LAST run of python tests/check_tsis.
   pass: 25
   fail: 1
   error: 0
-  commit: e5820b8
+  commit: e245ba8
   known_fails: [L14]           # §9.2 deployed-site checks pending redeploy of the updated site/
 
 review_findings:
