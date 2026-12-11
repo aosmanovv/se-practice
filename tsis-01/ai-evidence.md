@@ -259,3 +259,50 @@ errors.]
 Both fixes were small, mechanical, and directly traceable to the review's findings 2 and 4. I
 re-read the diff before accepting it (confirmed no other behaviour changed) and the Playwright
 re-check gave direct evidence the fix worked rather than just trusting the code looked right.
+
+## Exchange 7
+
+| | |
+| --- | --- |
+| Phase | implementation |
+| Tool and model | Claude Code (Agent SDK session), claude-sonnet-5 |
+| Date | 2026-12-11 |
+| Context given (files, requirements, constraints) | A real manual-test finding (§7.4): a classmate said the deployed site felt too sparse in content. I decided to add a new "Projects" section and supplied the assistant with the actual source material: a link to my own game "The Language of Woes" on itch.io (a submission to Dungeon Game Jam SU 2026) plus its two screenshots, and several of my own art/sketch images, telling it which to use as a banner, which were background-removed decorative PNGs, and asking it to crop or avoid any image that showed an inappropriate hand gesture. |
+
+### Prompt
+
+```text
+Add a "Projects" section between Interests and Contact. Game: The Language of Woes
+(itch.io/jam/dungeon-game-jam-su-2026/rate/5523252), using these two screenshots, with a short
+description and a link to itch.io. Art: use this image as a banner for the art card (a girl with
+a finger near her nose), and these two transparent PNGs as small decorative accents elsewhere on
+the site. You can use the rest of what I sent however you like, but if any image shows a hand
+making a middle-finger gesture, make sure it is not visible (crop around it) or leave it out.
+Keep everything in all three languages, keep images accessible (real alt text for meaningful
+images, aria-hidden for decorative ones), and re-run the HTML/CSS validator and axe checks
+afterwards.
+```
+
+### Response
+
+```text
+[... the assistant resized and compressed the supplied images into site/img/ (two game
+screenshots as JPEG, the art banner as JPEG, two doodles as transparent PNG), added a new
+<section id="projects"> with a game project-card and an art project-card plus two
+aria-hidden="true" decorative doodle images, added nav.projects and a full projects.* key group
+to lang/kk.json, lang/ru.json and lang/en.json, added data-i18n-alt support to i18n.js so
+meaningful <img> alt text also switches per language, updated style.css for the new gallery/
+banner/doodle layout, and deliberately left out the four phone-photographed sketchbook pages
+(which included personal handwritten captions and one image with an ambiguous hand gesture)
+rather than risk cropping that one incorrectly. Re-ran vnu.jar (HTML: no errors) and axe-core
+(0 violations, 39 passing rules in each of kk/ru/en, up from 36 before the images existed).]
+```
+
+### My evaluation
+
+I agreed with not including the four sketchbook photos: that was a judgment call about what's
+appropriate for a graded academic deliverable, not something I had asked for explicitly, but it
+was the safer reading of "if in doubt, leave out the risky one" that I'd asked for, and I reviewed
+the resulting banner and project cards myself before accepting them. The new `data-i18n-alt`
+convention is a reasonable, minimal extension of the existing `data-i18n` pattern rather than a
+separate ad-hoc mechanism, which keeps `i18n.js` maintainable (NFR-07).

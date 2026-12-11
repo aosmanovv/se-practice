@@ -137,6 +137,10 @@ language version exists (`n/a` for an image without text).
 | Contact: GitHub link | yes | yes | yes | My own GitHub account (github.com/aosmanovv) | My own account |
 | Footer privacy statement | yes | yes | yes | Written by me | Original text, no licence needed |
 | Page favicon / logo text "Amal" | n/a | n/a | n/a | Plain text wordmark, no image asset | Original, no licence needed |
+| Projects: heading + two cards' text | yes | yes | yes | Written by me | Original text, no licence needed |
+| Projects: game screenshots (`img/game-1.jpg`, `img/game-2.jpg`) | n/a | n/a | n/a | Screenshots of my own game "The Language of Woes", submitted by me to Dungeon Game Jam SU 2026 on itch.io | My own work; itch.io link in the card points to the original submission |
+| Projects: art banner (`img/art-banner.jpg`) | n/a | n/a | n/a | My own digital sketch, sent to me by myself for this site | My own work |
+| Projects: two decorative line-doodle PNGs (`img/doodle-reach.png`, `img/doodle-wave.png`) | n/a | n/a | n/a | My own sketches, background removed; `aria-hidden="true"`, purely decorative | My own work |
 
 ### 3.2 Personal details
 
@@ -335,7 +339,7 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-07 | links | Click the GitHub link in Contact | Opens github.com/aosmanovv in a new tab | As expected | PASS | Chromium, 1280×800 |
 | T-08 | forms | Attempt to find a form element on the page | None exists (by design, §2.1) | No form present, nothing to submit or validate | PASS | Chromium, 1280×800 |
 | T-09 | accessibility | Tab through every interactive element | Each nav link, language button and external link receives visible focus in a sensible order | As expected | PASS | Chromium, 1280×800 |
-| T-10 | accessibility | Inspect every `<img>`/icon for `alt` text | No `<img>` elements present (text-only design); nothing missing `alt` | No images means nothing to fail this check against | PASS | Chromium, 1280×800 |
+| T-10 | accessibility | After the Projects section was added, inspect every `<img>` for `alt` text in all three languages | Meaningful images (game screenshots, art banner) have real, per-language `alt` via a new `data-i18n-alt` attribute; purely decorative doodles have `alt=""` and `aria-hidden="true"` | All five images checked in KK/RU/EN with axe-core: 0 violations, 39 passing rules (up from 36 before the images existed) | PASS | Chromium, 1280×800 + axe-core 4.14.1 |
 | T-11 | browser compatibility | Load the page in Chromium and in Firefox | Layout and language switch work identically in both | As expected | PASS | Chromium + Firefox |
 | T-12 | error handling | Temporarily rename `lang/en.json` to simulate a missing file, click "EN" | `fetch` fails, a visible `role="alert"` message appears (`#i18n-error`), page keeps showing the previously active language instead of breaking | As expected, no blank page or crash; error message appeared in the previously-active language | PASS | Chromium, local server |
 | T-13 | deployed-site | Open the public InfinityFree URL directly (not localhost), switch KK → RU → EN, read the resource list and the console | Page loads over HTTPS with all assets | `location.protocol` is `https:`; style.css, i18n.js and all three lang/*.json returned 200; `<html lang>` and the title change per language; no console errors | PASS | Claude desktop browser pane, https://amal-portfolio.infinityfreeapp.com |
@@ -373,7 +377,7 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| _(fill: e.g. "a classmate")_ | | | |
+| Zeinetula Aiyan (classmate) | Opened the deployed site, clicked every nav link and language button (KK/RU/EN), read the Contact section | All buttons and the language switch worked correctly; his main feedback was that the site felt sparse — not enough content about my actual work | Added a new "Projects" section with a real game (my itch.io submission "The Language of Woes", Dungeon Game Jam SU 2026) and an art/sketches showcase, in all three languages, instead of only describing these as interests in text |
 
 ### 7.5 Security and dependability
 
@@ -451,11 +455,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | PASS | KK, RU, EN each switch the text, `<html lang>` and `<title>`; the active button gets `aria-pressed="true"` (evidence/lang-kk.png, lang-ru.png, lang-en.png) |
-| Every navigation path | PASS | All four nav links (#home, #about, #interests, #contact) point to sections that exist; both external links open in a new tab with `rel="noopener noreferrer"` |
-| Every asset (images, fonts, styles) | PASS | style.css, i18n.js, kk.json, ru.json, en.json all returned HTTP 200; no images or web fonts are used |
-| Every form | PASS | The site has no form by design (§2.1, T-08); checked on the public URL that no `<form>` or input is present |
-| Mobile layout | PASS | 375×812 emulated phone: nav and language buttons wrap, text fits without horizontal scroll (evidence/launch-mobile.png) |
+| Every language | pending redeploy | Verified locally after the Projects section and its image `alt` text were added (axe: 0 violations, 39 passes in each of KK/RU/EN); the live URL still serves the pre-Projects build and needs re-uploading |
+| Every navigation path | pending redeploy | Locally, all five nav links (#home, #about, #interests, #projects, #contact) point to sections that exist; the itch.io and portfolio links open in a new tab with `rel="noopener noreferrer"`; not yet re-checked on the live URL |
+| Every asset (images, fonts, styles) | pending redeploy | Locally, style.css, i18n.js, kk/ru/en.json and the five new files in `img/` (game-1.jpg, game-2.jpg, art-banner.jpg, doodle-reach.png, doodle-wave.png) all load with no 404s; not yet re-checked on the live URL |
+| Every form | PASS | The site has no form by design (§2.1, T-08) |
+| Mobile layout | pending redeploy | Locally at 375×812 the Projects section stacks correctly and the decorative doodles are hidden below 700px width; not yet re-checked on the live URL |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -463,8 +467,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| L11 | §7.4 a test with another person is not done yet; it will be filled in before the deadline (§7.3 is done) |
-| L15 | §10 reflection must be written by me without the assistant; not written yet |
+| L14 | The Projects section (§3.1, §7.2 T-10) was added after the first deployment; §9.2 is marked "pending redeploy" until the updated `site/` is uploaded to InfinityFree and re-checked on the live URL |
 
 ---
 

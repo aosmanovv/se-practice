@@ -7,7 +7,7 @@
   --accent-hover: #9db4ff;
   --border: #2a2e3a;
   --radius: 10px;
-  --max-width: 880px;
+  --max-width: 1040px;
   --space: 1.5rem;
 }
 
@@ -130,13 +130,14 @@ section:last-of-type {
 }
 
 .hero h1 {
-  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
   margin-bottom: 0.5rem;
 }
 
 .hero p {
   color: var(--text-muted);
-  max-width: 55ch;
+  max-width: 65ch;
+  font-size: 1.1rem;
 }
 
 .btn {
@@ -189,6 +190,72 @@ section:last-of-type {
   margin-top: 0;
 }
 
+.projects {
+  position: relative;
+}
+
+.project-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.project-card h3 {
+  margin-top: 0;
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0;
+}
+
+.project-gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+}
+
+.project-card__banner {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  display: block;
+  margin-bottom: 0.9rem;
+  object-fit: cover;
+  max-height: 320px;
+}
+
+.doodle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.doodle--reach {
+  width: 110px;
+  height: auto;
+  top: -0.5rem;
+  right: 0;
+}
+
+.doodle--wave {
+  width: 70px;
+  height: auto;
+  bottom: -1rem;
+  left: 0;
+}
+
+@media (max-width: 700px) {
+  .doodle {
+    display: none;
+  }
+}
+
 .site-footer {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -211,5 +278,11 @@ section:last-of-type {
   }
   section {
     padding: 2rem 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    font-size: 1.05rem;
   }
 }

@@ -27,6 +27,16 @@ function applyTranslations(dict) {
     }
   });
 
+  // Same idea as [data-i18n], but for an attribute (currently only alt text on
+  // meaningful <img> elements) instead of the element's visible text content.
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-alt");
+    const value = getNested(dict, key);
+    if (value !== undefined) {
+      el.setAttribute("alt", value);
+    }
+  });
+
   if (dict.meta) {
     if (dict.meta.title) document.title = dict.meta.title;
     const metaDesc = document.querySelector('meta[name="description"]');

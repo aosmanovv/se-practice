@@ -15,6 +15,7 @@
         <li><a href="#home" data-i18n="nav.home">Главная</a></li>
         <li><a href="#about" data-i18n="nav.about">Обо мне</a></li>
         <li><a href="#interests" data-i18n="nav.interests">Интересы</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Проекты</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Контакты</a></li>
       </ul>
       <div class="lang-switch" role="group" aria-label="Language switch">
@@ -52,10 +53,33 @@
         </article>
         <article class="interest-card">
           <h3 data-i18n="interests.art_title">Цифровое рисование</h3>
-          <p data-i18n="interests.art_text">В свободное время рисую иллюстрации. Портфолио можно посмотреть здесь:</p>
-          <a href="https://todyhehe.github.io/Yoyo/commissions.html" target="_blank" rel="noopener noreferrer" data-i18n="interests.portfolio_link_text">Портфолио (commissions.html)</a>
+          <p data-i18n="interests.art_text">В свободное время рисую иллюстрации — примеры в разделе «Проекты» ниже.</p>
         </article>
       </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2 data-i18n="projects.heading">Проекты</h2>
+
+      <article class="project-card">
+        <h3 data-i18n="projects.game_title">The Language of Woes</h3>
+        <p data-i18n="projects.game_text">Моя игра с геймджема Dungeon Game Jam SU 2026: расшифровка проклятого шифра, чтобы оценивать принесённые артефакты.</p>
+        <div class="project-gallery">
+          <img src="img/game-1.jpg" data-i18n-alt="projects.game_img1_alt" alt="A cipher puzzle screen from The Language of Woes" width="960" height="536" loading="lazy">
+          <img src="img/game-2.jpg" data-i18n-alt="projects.game_img2_alt" alt="The welcome screen of The Language of Woes" width="960" height="535" loading="lazy">
+        </div>
+        <a href="https://itch.io/jam/dungeon-game-jam-su-2026/rate/5523252" target="_blank" rel="noopener noreferrer" data-i18n="projects.game_link_text">Игра на itch.io</a>
+      </article>
+
+      <article class="project-card project-card--art">
+        <img class="project-card__banner" src="img/art-banner.jpg" data-i18n-alt="projects.art_banner_alt" alt="A grayscale digital sketch portrait" width="1000" height="470" loading="lazy">
+        <h3 data-i18n="projects.art_title">Цифровое рисование и скетчи</h3>
+        <p data-i18n="projects.art_text">Часть иллюстраций и скетчей из личного портфолио.</p>
+        <a href="https://todyhehe.github.io/Yoyo/commissions.html" target="_blank" rel="noopener noreferrer" data-i18n="interests.portfolio_link_text">Портфолио (commissions.html)</a>
+      </article>
+
+      <img class="doodle doodle--reach" src="img/doodle-reach.png" alt="" aria-hidden="true" width="260" height="183" loading="lazy">
+      <img class="doodle doodle--wave" src="img/doodle-wave.png" alt="" aria-hidden="true" width="160" height="113" loading="lazy">
     </section>
 
     <section id="contact" class="contact">

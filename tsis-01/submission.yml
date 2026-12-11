@@ -38,14 +38,14 @@ counts:                         # the checker prints these under --json "measure
   acceptance_criteria: 7
   tests: 13
   tests_passed: 13
-  exchanges: 6
+  exchanges: 7
 
 checker:                        # from your LAST run of python tests/check_tsis.py
   pass: 25
   fail: 1
   error: 0
-  commit: 3bbcbc3                # checker run on the working tree on top of this commit; update after the next commit
-  known_fails: [L11]           # 7.4: a test with another person, needs a real second tester
+  commit: TBD                    # will be filled with the commit that adds the Projects section
+  known_fails: [L14]           # §9.2 deployed-site checks pending redeploy of the updated site/
 
 review_findings:
   - "NFR-05/security: site/index.html external links lacked rel=\"noopener noreferrer\" - reviewed, confirmed already present in the first generated output - accepted"
