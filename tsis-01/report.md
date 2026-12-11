@@ -457,11 +457,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | pending redeploy | Verified locally after the Projects section and its image `alt` text were added (axe: 0 violations, 39 passes in each of KK/RU/EN); the live URL still serves the pre-Projects build and needs re-uploading |
-| Every navigation path | pending redeploy | Locally, all five nav links (#home, #about, #interests, #projects, #contact) point to sections that exist; the itch.io and portfolio links open in a new tab with `rel="noopener noreferrer"`; not yet re-checked on the live URL |
-| Every asset (images, fonts, styles) | pending redeploy | Locally, style.css, i18n.js, kk/ru/en.json and the seven files in `img/` (game-1.jpg, game-2.jpg, art-banner.jpg, art-sketch-1.jpg, art-sketch-2.jpg, art-sketch-3.jpg, doodle-wave.png) all load with no 404s; not yet re-checked on the live URL |
+| Every language | PASS | On the live URL (2026-12-11, after re-uploading `site/`): KK, RU and EN each switch the heading, section titles and the per-language `alt` text of the banner and gallery images; `aria-pressed` follows the active button; the `#i18n-error` message stays hidden |
+| Every navigation path | PASS | On the live URL all five nav links (#home, #about, #interests, #projects, #contact) point to sections that exist; the itch.io, portfolio and GitHub links open in a new tab with `rel="noopener noreferrer"` |
+| Every asset (images, fonts, styles) | PASS | On the live URL `css/style.css?v=2`, `js/i18n.js?v=2`, the three `lang/*.json` files and all seven images in `img/` load (each `<img>` has a non-zero natural width). InfinityFree tells browsers to cache CSS/JS for 30 days, so `index.html` links them with `?v=2`; without it, a browser that had visited before kept the old stylesheet |
 | Every form | PASS | The site has no form by design (§2.1, T-08) |
-| Mobile layout | pending redeploy | Locally at 390×844 the banner scales to the screen width, the sketch gallery keeps its mosaic layout and each tile opens the full image; not yet re-checked on the live URL |
+| Mobile layout | PASS | On the live URL at 375×812 (browser device emulation): no horizontal scroll, the banner scales to the screen width, the sketch gallery keeps its two-column mosaic and the contact doodle stays beside the text |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -469,7 +469,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| L14 | The Projects section (§3.1, §7.2 T-10) was added after the first deployment; §9.2 is marked "pending redeploy" until the updated `site/` is uploaded to InfinityFree and re-checked on the live URL |
+| none | |
 
 ---
 
