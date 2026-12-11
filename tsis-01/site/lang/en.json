@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "Osmanov Amal — Personal Website",
+    "description": "KBTU SITE student, interested in game design and digital art."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "interests": "Interests",
+    "contact": "Contact",
+    "projects": "Projects"
+  },
+  "home": {
+    "greeting": "Hi, I'm Amal",
+    "tagline": "3rd-year student at KBTU SITE. Interested in game design and digital art.",
+    "cta": "Learn more about me"
+  },
+  "about": {
+    "heading": "About me",
+    "education_label": "Education",
+    "education": "KBTU, School of Information Technology and Engineering (SITE), 3rd-year student.",
+    "focus_label": "Focus",
+    "focus": "Software development, in particular working with AI tools."
+  },
+  "interests": {
+    "heading": "Interests",
+    "gamedesign_title": "Game design",
+    "gamedesign_text": "I enjoy designing game mechanics and level layouts — from a paper sketch to a working prototype.",
+    "art_title": "Digital art",
+    "art_text": "In my free time I draw illustrations — examples are in the Projects section below.",
+    "portfolio_link_text": "Portfolio (commissions.html)"
+  },
+  "contact": {
+    "heading": "Contact",
+    "text": "Reach me through my GitHub profile.",
+    "github_label": "GitHub"
+  },
+  "footer": {
+    "privacy": "This site publishes no private data (no student ID, phone number or address).",
+    "built_with": "Built with a vibe-coding platform."
+  },
+  "errors": {
+    "load_failed": "Could not switch language. Please try again."
+  },
+  "projects": {
+    "heading": "Projects",
+    "game_title": "The Language of Woes",
+    "game_text": "My game from the Dungeon Game Jam SU 2026: decipher a cursed cipher to judge relics brought in by adventurers.",
+    "game_link_text": "Play on itch.io",
+    "art_title": "Digital art and sketches",
+    "art_text": "A few illustrations and sketches from my personal portfolio.",
+    "game_img1_alt": "A cipher puzzle screen from The Language of Woes",
+    "game_img2_alt": "The welcome screen of The Language of Woes",
+    "art_banner_alt": "A grayscale digital sketch of a girl with her finger near her nose",
+    "art_sketch1_alt": "A pen sketch of a character with extra arms",
+    "art_sketch2_alt": "A pen sketch of two characters",
+    "art_sketch3_alt": "A pen sketch of a boy in a cap next to a polaroid photo"
+  }
+}
