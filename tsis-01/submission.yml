@@ -25,7 +25,7 @@ assistant:
 
 site:                           # exactly as in report.md section 9.1
   url: https://amal-portfolio.infinityfreeapp.com
-  final_commit: 3bbcbc3
+  final_commit: 93a5c52
   release_tag: tsis-01-release
   launch_date: 2026-12-11
   languages: [kk, ru, en]
@@ -44,7 +44,7 @@ checker:                        # from your LAST run of python tests/check_tsis.
   pass: 26
   fail: 0
   error: 0
-  commit: e245ba8
+  commit: 93a5c52
   known_fails: []
 
 review_findings:

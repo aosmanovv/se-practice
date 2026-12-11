@@ -445,7 +445,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | | |
 | --- | --- |
 | Public URL (https://…) | https://amal-portfolio.infinityfreeapp.com |
-| Final commit | 3bbcbc3 |
+| Final commit | 93a5c52 |
 | Release tag | tsis-01-release |
 | Launch date | 2026-12-11 |
 | Hosting limitations | Free-tier daily hit and inode limits; a custom SSL certificate is not allowed on a free subdomain (the shared certificate is used instead); the first visit goes through InfinityFree's JavaScript check, which adds `?i=1` to the URL, so the site needs JavaScript and cookies enabled even before my own script runs |
