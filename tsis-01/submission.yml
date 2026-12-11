@@ -44,7 +44,7 @@ checker:                        # from your LAST run of python tests/check_tsis.
   pass: 25
   fail: 1
   error: 0
-  commit: TBD                    # will be filled with the commit that adds the Projects section
+  commit: e5820b8
   known_fails: [L14]           # §9.2 deployed-site checks pending redeploy of the updated site/
 
 review_findings:
