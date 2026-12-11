@@ -13,6 +13,13 @@ language switch. No framework, no build step, no backend.
   storage is unavailable).
 - `lang/kk.json`, `lang/ru.json`, `lang/en.json` — the three languages' full text, one flat/nested
   JSON object each, same keys across all three files.
+- `img/` — my own images only: two screenshots of my game (`game-1.jpg`, `game-2.jpg`), the
+  Projects banner (`art-banner.jpg`), three sketchbook images for the gallery (`art-sketch-1..3.jpg`)
+  and one decorative doodle (`doodle-wave.png`, `alt=""` + `aria-hidden="true"`).
+- Meaningful images carry `data-i18n-alt="<key>"`: `i18n.js` sets their `alt` from the same JSON
+  files, so image descriptions switch language together with the text.
+- `index.html` links `css/style.css?v=2` and `js/i18n.js?v=2`: InfinityFree tells browsers to cache
+  CSS/JS for 30 days, so bump the number whenever either file changes.
 
 ## How to run it locally
 

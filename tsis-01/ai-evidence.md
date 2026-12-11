@@ -7,6 +7,12 @@ file site/… as committed in <hash>]`), and your own evaluation.
 
 ---
 
+> **How the responses are recorded.** The prompts in exchanges 7 and 8 are my messages copied
+> verbatim. The responses in every exchange are **condensed summaries** in square brackets, not the
+> full text: each response was a long agent session with many tool calls and file edits, and the
+> full transcripts were not exported. The files the assistant produced are in the commits named in
+> `report.md` §2.5, so what each response actually did can be checked there.
+
 ## Exchange 1
 
 | | |
@@ -271,16 +277,17 @@ re-check gave direct evidence the fix worked rather than just trusting the code 
 
 ### Prompt
 
+My actual messages to the assistant, verbatim and in order (I wrote them in Russian; the two game
+screenshots and seven art images were attached to the second and third message):
+
 ```text
-Add a "Projects" section between Interests and Contact. Game: The Language of Woes
-(itch.io/jam/dungeon-game-jam-su-2026/rate/5523252), using these two screenshots, with a short
-description and a link to itch.io. Art: use this image as a banner for the art card (a girl with
-a finger near her nose), and these two transparent PNGs as small decorative accents elsewhere on
-the site. You can use the rest of what I sent however you like, but if any image shows a hand
-making a middle-finger gesture, make sure it is not visible (crop around it) or leave it out.
-Keep everything in all three languages, keep images accessible (real alt text for meaningful
-images, aria-hidden for decorative ones), and re-run the HTML/CSS validator and axe checks
-afterwards.
+я могу добавить информацию о своих работах в геймдеве и творчестве
+
+https://itch.io/jam/dungeon-game-jam-su-2026/rate/5523252 Ссылка на игру сделанную недавно на геймджеме, первые два скрина относятся к игре, подтверди и я отправлю свои работы(арты)
+
+1. тот там где девушка с пальцем у носа, можно как баннер взять
+2. Пнгшки без фона, можешь использовать в целом для оформления сайта
+3. остальное можно как хочешь закинуть, постарайся сделать так чтобы рисунок где парнеь показывает средний палец, был поставлен так чтобы не было видно среднего пальца
 ```
 
 ### Response
@@ -312,17 +319,29 @@ separate ad-hoc mechanism, which keeps `i18n.js` maintainable (NFR-07).
 | | |
 | --- | --- |
 | Phase | implementation |
-| Tool and model | Claude Code (Agent SDK session), claude-sonnet-5 / claude-opus-5-5 |
+| Tool and model | Claude Code (Agent SDK session), claude-sonnet-5, then claude-opus-5-5 after a model switch |
 | Date | 2026-12-11 |
 | Context given (files, requirements, constraints) | My review of the Exchange 7 result: the banner did not read as a banner, the two transparent doodles were too small to notice, and the rest of my sketches were not shown as a gallery. Over several short rounds I checked screenshots and gave corrections, and in the end I supplied my own two crops of the sketchbook pages that I wanted in the gallery. |
 
 ### Prompt
 
+My actual messages to the assistant in this round, verbatim and in order (screenshots and my two
+image crops were attached where they are mentioned):
+
 ```text
-The girl-with-finger image should be a real banner, not just sit inside a card. The transparent
-PNGs should be placed so they are actually visible, as decoration. The rest of my images should
-be in a proper gallery. Do not use the drawing with the middle finger. Show me a screenshot before
-committing anything, and do not push until I say so.
+Ты плохо справился со своей работой, изображение с девушкой должно было быть баннером а не просто валятся на сайте, потом эти пнгшки без фона ты должен был как то красиво поставить на сайте чисто для оформления, остальные изображения тоже должны раставленны быть в красивую галерею, а не как ты набросал
+
+ажхвзхы ты интелект, что мне препод скажет когда увидит средний палец? откати до прошлой версии. Потом я не вижу те пнгшки, и тем более банера с девушкой
+
+делай
+
+это выглядит странно, либо убирай либо перефофрмляй
+
+убери его
+
+пусть последние три изображения будут не подряд идти а как в галерее
+
+там же ничего не видно, зачем ты обрезал так????? хотя бы вот такой фрагмент
 ```
 
 ### Response

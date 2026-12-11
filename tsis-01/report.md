@@ -15,7 +15,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | --- | --- |
 | Vibe-coding platform and plan (`free` and its name) | Bolt.new, free plan (free daily tokens) |
 | Assistant (tool) | Claude Code (Agent SDK session) |
-| Exact model (with its version, or `not displayed`) | claude-sonnet-5 |
+| Exact model (with its version, or `not displayed`) | claude-sonnet-5; the session was later switched to claude-opus-5-5, which did the final Projects-section changes and the redeploy (see `AI_USAGE.md`) |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Plain HTML/CSS/JavaScript, no framework |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English (all three required languages; no mother-tongue substitution) |
 | Hosting (InfinityFree, the subdomain) | InfinityFree, free subdomain (recorded in §9.1 once issued) |
@@ -102,7 +102,8 @@ At least one criterion per story, in Given / When / Then:
 | Accessibility pass (alt text, focus states, semantic tags) | NFR-03 | should | 2 | done |
 | Persist language choice across reloads | US-05 / FR-08 | should | 2 | done |
 | Deploy to InfinityFree over HTTPS | NFR-05 | must | 2 | done 2026-12-11 (§9.1) |
-| Automated + user testing pass | all AC | should | 2 | pending (needs deployed URL) |
+| Automated + user testing pass | all AC | should | 2 | done 2026-12-11 (§7.3, §7.4) |
+| Projects section: my game (itch.io) and art — banner, sketch gallery, decorative doodle | user-test finding (§7.4) / FR-03, NFR-03 | should | 3 | done 2026-12-11 (§9.2) |
 
 ### 2.5 Checkpoints
 
@@ -116,6 +117,8 @@ is optional: a question you asked me, and the answer, if any.
 | CP3 Prototype | 2026-12-11 | 2ce66c4 | | First static site committed into `site/`: index.html, css/style.css, js/i18n.js, lang/*.json (committed together with CP4 in one commit, see note below) |
 | CP4 Quality | 2026-12-11 | 2ce66c4 | | Translations completed and reviewed, traceability table filled, 12+ tests executed, agentic review run and findings applied |
 | CP5 Launch | 2026-12-11 | 3bbcbc3 | | Name spelling fixed (Амал → Амаль) in kk/ru; this version deployed to InfinityFree over HTTPS. Launch evidence, §9 and the deployed-site checks are recorded in the commit that follows it |
+
+| After CP5 (iteration 3) | 2026-12-11 | e5820b8, e245ba8, 93a5c52 | | The user test (§7.4) said the site was too sparse, so I added a Projects section: my game "The Language of Woes" with two screenshots, a full-width art banner, a three-image sketch gallery and one decorative doodle, with per-language `alt` text. Re-deployed (93a5c52 is the deployed version) and re-checked on the live URL (§9.2) |
 
 Note: CP3 and CP4 share one commit (2ce66c4). The prototype and the quality work were done in the same session and I committed them together, so the repository has no separate CP3 snapshot.
 
@@ -185,9 +188,13 @@ personal inbox or number.
 / (single page, index.html)
 ├── #home       — greeting, tagline, CTA
 ├── #about      — education, focus
-├── #interests  — game design card, digital art card (+ external portfolio link)
-└── #contact    — GitHub link
+├── #interests  — game design card, digital art card
+├── #projects   — banner; game card (2 screenshots, itch.io link); art card (sketch gallery, portfolio link)
+└── #contact    — GitHub link, decorative doodle
 ```
+
+The `#projects` section was added in iteration 3, after the user test (§7.4); the wireframes in
+`design/` show the original four-section plan from CP2 and were not redrawn afterwards.
 
 | Wireframe | File in `design/` |
 | --- | --- |
@@ -220,6 +227,8 @@ At least two.
 | 2 | Single-page site with anchor-link navigation instead of multiple routed pages | A multi-page site with a shared header/footer include | A single page is simpler to host as static files on InfinityFree (no server includes, no routing config) and loads once; the trade-off is one long page rather than separately addressable URLs per section |
 | 3 | Link out to the existing external art portfolio instead of embedding images in `site/` | Copy/compress portfolio images into `site/evidence/` or `site/assets/` | Keeps `site/` small (well under the 25 MB limit) and avoids re-hosting someone else's (my own, but separately maintained) gallery; the trade-off is the visitor leaves the site to see the art |
 
+Decision 3 was revised in iteration 3 (§2.5): the user test (§7.4) showed that a site which only links out to the art felt empty, so a few of my own images are now compressed into `site/img/` (about 0.6 MB in total, far under the 25 MB limit), and the external portfolio link stays for the full gallery.
+
 ### 4.5 Reused components
 
 A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
@@ -235,7 +244,7 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** `2ce66c4` — honest note: this is the first commit that contains `site/`, but it is not the raw first output. The review fixes in §8.3 (aria-pressed, localStorage try/catch, the visible error message) were applied before that commit.
+**First usable output, committed unchanged:** `2ce66c4`, with a caveat: it is the first commit that contains `site/`, but **not** the raw first output. The review fixes in §8.3 (`aria-pressed` on the language buttons, `try/catch` around `localStorage`, the visible `#i18n-error` message) were applied before I made that commit, and the unchanged first output was not saved anywhere. I am not reconstructing it after the fact, because that would not be the real output. Everything that changed between the first output and `2ce66c4` is listed in §8.3.
 
 The exact initial prompt:
 

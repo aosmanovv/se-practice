@@ -10,6 +10,8 @@ including anything an AI tool produced. Every claim on your website is yours.
 | Claude Code (Agent SDK session, read-only sub-agent) | claude-sonnet-5 | agentic review (Task 7) | reviewed the same site/ files listed above; produced no edits itself |
 | Claude Code (Agent SDK session) | claude-sonnet-5 | translations (Task 5) | site/lang/kk.json, site/lang/ru.json, site/lang/en.json (I reviewed every string myself before committing, §6.2) |
 | Claude Code (Agent SDK session) | claude-sonnet-5 | report drafting, design diagrams, wireframes, testing scripts | report.md, design/use-case.mmd, design/component.mmd, design/wireframe-desktop.png, design/wireframe-mobile.png |
+| Claude Code (Agent SDK session) | claude-sonnet-5, then claude-opus-5-5 (model switched mid-session) | Projects section after the user test (§7.4): resizing and cropping my own images, the banner, the sketch gallery, the decorative doodle, per-language alt text (`data-i18n-alt`) | site/index.html, site/css/style.css, site/js/i18n.js, site/lang/*.json, site/img/* |
+| Claude Code (Agent SDK session) | claude-opus-5-5 | uploading `site/` to InfinityFree through the File Manager in the desktop app's browser (I logged in myself), checking the live site, re-taking the evidence screenshots | the deployed copy of site/, evidence/*.png, report.md §9 |
 
 **I used only free plans and free tokens; I bought no subscription, host or domain:** yes
 
@@ -28,7 +30,10 @@ decisions and the reflection are my own judgement, written by me:** yes (the ref
 §10 is written directly by the student, without assistant involvement, as the brief requires)
 
 **Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md
-was observed:** yes
+was observed:** partly. Every test result in report.md was observed. In ai-evidence.md the prompts
+of exchanges 7 and 8 are my messages copied verbatim, but the responses in all exchanges are
+condensed summaries, not the full text (the full agent transcripts were not exported); the note at
+the top of ai-evidence.md says so.
 
 **No credentials of any kind (hosting, e-mail, platform, test accounts) are anywhere in `tsis-01/`:** yes
 
